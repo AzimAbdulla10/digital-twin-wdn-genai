@@ -36,7 +36,12 @@ export const App: React.FC = () => {
   const [currentTimestep, setCurrentTimestep] = useState<number>(12); // Hour 12:00 noon
   
   // Top-Level Navigation View: 'twin' | 'forecast' | 'genai' | 'formulations'
-  const [currentView, setCurrentView] = useState<'twin' | 'forecast' | 'genai' | 'formulations'>('twin');
+  const [currentView, setCurrentView] = useState<'twin' | 'forecast' | 'genai' | 'formulations'>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const v = params.get('view');
+    if (v === 'forecast' || v === 'genai' || v === 'formulations') return v;
+    return 'twin';
+  });
 
   // Scenario and Environmental States
   const [temperature, setTemperature] = useState<number>(22.0);
