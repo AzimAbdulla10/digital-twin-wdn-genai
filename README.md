@@ -112,57 +112,6 @@ Delta_P_i = P_baseline,i(t) - P_actual,i(t)
 
 ---
 
-## Installation and Setup
-
-### Prerequisites
-- Node.js (v20+ recommended)
-- Python 3.9 or higher
-- Git
-
-### 1. Clone the Repository
-```bash
-git clone https://github.com/AzimAbdulla10/digital-twin-wdn-genai.git
-cd digital-twin-wdn-genai
-```
-
-### 2. Backend Setup
-```bash
-cd backend
-
-# Create and activate virtual environment
-python3 -m venv .venv
-source .venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Configure environment variables
-# Create backend/.env with your API keys:
-# GEMINI_API_KEY="your-gemini-key"
-# TELEGRAM_BOT_TOKEN="your-telegram-bot-token"
-# TELEGRAM_CHAT_ID="your-telegram-chat-id"
-
-# Run FastAPI backend
-uvicorn app:app --host 0.0.0.0 --port 8000 --reload
-```
-
-The backend API will be available at `http://localhost:8000`. Interactive OpenAPI documentation is accessible at `http://localhost:8000/docs`.
-
-### 3. Frontend Setup
-```bash
-# In a new terminal tab, navigate to frontend
-cd frontend
-
-# Install dependencies
-npm install
-
-# Start Vite development server
-npm run dev
-```
-
-The web dashboard will be available at `http://localhost:5173`.
-
----
 
 ## API Endpoints Reference
 
