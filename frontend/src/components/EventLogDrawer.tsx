@@ -55,6 +55,12 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
     downloadAnchor.remove();
   };
 
+  const formatConfidence = (conf: number) => {
+    // Normalizes both ratio (0.0 - 1.0) and percentage (0 - 100)
+    const pct = conf <= 1.0 ? conf * 100 : conf;
+    return `${Math.min(100, Math.max(0, pct)).toFixed(0)}%`;
+  };
+
   const getSeverityBadge = (severity: string) => {
     switch (severity?.toUpperCase()) {
       case 'CRITICAL':
@@ -269,7 +275,7 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
                         <div className="bg-slate-900/80 px-2 py-0.5 rounded border border-slate-700 text-slate-300">
                           <span className="text-slate-500 mr-1">Confidence:</span>
                           <span className="text-emerald-400 font-semibold">
-                            {(ev.confidence * 100).toFixed(0)}%
+                            {formatConfidence(ev.confidence)}
                           </span>
                         </div>
                       )}
