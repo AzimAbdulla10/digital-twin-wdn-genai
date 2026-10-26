@@ -6,13 +6,22 @@ import type {
   SimulationResults,
   AIAlert,
   MLPrediction,
+  NetworkEventLog,
 } from './types';
-import { fetchNetworkTopology, runBaselineSimulation, injectLeak, detectLeak } from './api';
+import {
+  fetchNetworkTopology,
+  runBaselineSimulation,
+  injectLeak,
+  detectLeak,
+  fetchEventLogs,
+  recordEventLog,
+} from './api';
 import { HydraulicTwinView } from './views/HydraulicTwinView';
 import { DemandForecastingView } from './views/DemandForecastingView';
 import { GenAIAssistantView } from './views/GenAIAssistantView';
 import { EngineeringFormulationsView } from './views/EngineeringFormulationsView';
 import { ScenarioControlBar } from './components/ScenarioControlBar';
+import { EventLogDrawer } from './components/EventLogDrawer';
 import {
   Droplet,
   RefreshCw,
@@ -22,6 +31,7 @@ import {
   Bot,
   Sparkles,
   Sigma,
+  ScrollText,
 } from 'lucide-react';
 
 export const App: React.FC = () => {
@@ -34,6 +44,10 @@ export const App: React.FC = () => {
   const [selectedLink, setSelectedLink] = useState<NetworkLink | null>(null);
   const [leakNodeId, setLeakNodeId] = useState<string | null>(null);
   const [currentTimestep, setCurrentTimestep] = useState<number>(12); // Hour 12:00 noon
+  
+  // Event Log Drawer State
+  const [events, setEvents] = useState<NetworkEventLog[]>([]);
+  const [isEventDrawerOpen, setIsEventDrawerOpen] = useState<boolean>(false);
   
   // Top-Level Navigation View: 'twin' | 'forecast' | 'genai' | 'formulations'
   const [currentView, setCurrentView] = useState<'twin' | 'forecast' | 'genai' | 'formulations'>(() => {
@@ -70,6 +84,10 @@ export const App: React.FC = () => {
         if (sim.ai_detection) {
           setLiveMLPrediction(sim.ai_detection);
         }
+
+        // Fetch initial persistent event logs
+        const initialLogs = await fetchEventLogs(50);
+        setEvents(initialLogs);
       } catch (err: any) {
         setError(err.message || 'Failed to connect to backend.');
       } finally {
@@ -180,6 +198,9 @@ export const App: React.FC = () => {
       if (sim.ai_detection) {
         setLiveMLPrediction(sim.ai_detection);
       }
+
+      // Refresh event logs (backend auto-logs injectLeak with exact timestamp)
+      fetchEventLogs(50).then((logs) => setEvents(logs)).catch(() => {});
     } catch (err: any) {
       setError(err.message || 'Failed to run leak simulation.');
     } finally {
@@ -199,6 +220,16 @@ export const App: React.FC = () => {
       if (sim.ai_detection) {
         setLiveMLPrediction(sim.ai_detection);
       }
+
+      // Record equilibrium restored event
+      await recordEventLog({
+        event_type: 'EQUILIBRIUM_RESTORED',
+        severity: 'NORMAL',
+        node_id: null,
+        details: 'Operator cleared active pipe breach. Hydraulic equilibrium and nominal baseline pressures restored.',
+        simulation_hour: currentTimestep,
+      });
+      fetchEventLogs(50).then((logs) => setEvents(logs)).catch(() => {});
     } catch (err: any) {
       setError(err.message || 'Failed to reset.');
     } finally {
@@ -294,6 +325,31 @@ export const App: React.FC = () => {
             <span>Sync</span>
           </button>
 
+          {/* Timestamped Event Log Drawer Toggle */}
+          <button
+            onClick={() => setIsEventDrawerOpen(true)}
+            className={`relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium transition-all active:scale-95 cursor-pointer ${
+              leakNodeId
+                ? 'bg-red-950/40 border-red-800 text-red-300 hover:bg-red-900/60'
+                : 'bg-[#09090b] hover:bg-zinc-800 border-zinc-800 text-zinc-300 hover:text-white'
+            }`}
+            title="View Network Event Log with Timestamps"
+          >
+            <ScrollText className="w-3.5 h-3.5 text-amber-400" />
+            <span>Events</span>
+            {events.length > 0 && (
+              <span
+                className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
+                  leakNodeId
+                    ? 'bg-red-600 text-white animate-pulse'
+                    : 'bg-zinc-800 text-zinc-400 border border-zinc-700'
+                }`}
+              >
+                {events.length}
+              </span>
+            )}
+          </button>
+
           {/* Small Top-Right Formulations & Physics Info Button */}
           <button
             onClick={() => setCurrentView((prev) => (prev === 'formulations' ? 'twin' : 'formulations'))}
@@ -386,6 +442,19 @@ export const App: React.FC = () => {
           <EngineeringFormulationsView onBack={() => setCurrentView('twin')} />
         )}
       </main>
+
+      {/* Slide-over Chronological Event Audit Log Drawer */}
+      <EventLogDrawer
+        isOpen={isEventDrawerOpen}
+        onClose={() => setIsEventDrawerOpen(false)}
+        events={events}
+        onRefresh={async () => {
+          const refreshed = await fetchEventLogs(50);
+          setEvents(refreshed);
+        }}
+        onClearEvents={() => setEvents([])}
+        activeLeakNodeId={leakNodeId}
+      />
     </div>
   );
 };

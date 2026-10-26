@@ -139,3 +139,16 @@ export interface AskAIResponse {
   structured_advisory: StructuredAdvisory;
   incident_id?: number;
 }
+
+export interface NetworkEventLog {
+  id: number;
+  timestamp: string;
+  event_type: 'LEAK_DETECTED' | 'LEAK_INJECTED' | 'EQUILIBRIUM_RESTORED' | 'SCENARIO_CHANGED' | 'SYSTEM_INITIALIZED' | string;
+  severity: 'NORMAL' | 'ELEVATED' | 'HIGH' | 'CRITICAL';
+  node_id?: string | null;
+  leak_area?: number | null;
+  pressure_drop?: number | null;
+  confidence?: number | null;
+  details: string;
+  simulation_hour?: number;
+}

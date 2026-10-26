@@ -143,6 +143,21 @@ def inject_leak(request: LeakRequest):
             except Exception as notify_err:
                 # Log but do not block hydraulic simulation return
                 pass
+
+        # Log Event to Database
+        try:
+            genai.log_event(
+                event_type="LEAK_DETECTED" if detection.get('is_leak') else "LEAK_INJECTED",
+                severity=detection.get('severity', 'CRITICAL'),
+                node_id=str(detection.get('localized_node', request.node_id)),
+                leak_area=request.leak_area or 0.005,
+                pressure_drop=float(detection.get('max_pressure_drop', 25.0)),
+                confidence=float(detection.get('leak_probability', 0.95) * 100.0),
+                details=f"Physical pipe rupture simulated at Junction J{request.node_id}. Max drop -{detection.get('max_pressure_drop', 25.0):.1f}m. Model confidence: {detection.get('leak_probability', 0.95)*100.0:.1f}%.",
+                simulation_hour=12
+            )
+        except Exception:
+            pass
         
         return results
     except Exception as e:
@@ -225,6 +240,47 @@ def get_ai_incidents(limit: Optional[int] = 20):
         return {"status": "success", "count": len(incidents), "incidents": incidents}
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to fetch incident logs: {str(e)}")
+
+class CreateEventRequest(BaseModel):
+    event_type: str
+    severity: Optional[str] = "NORMAL"
+    node_id: Optional[str] = None
+    leak_area: Optional[float] = None
+    pressure_drop: Optional[float] = None
+    confidence: Optional[float] = None
+    details: Optional[str] = None
+    simulation_hour: Optional[int] = 12
+
+@app.get("/events")
+def get_events(limit: Optional[int] = 50):
+    """
+    Retrieves chronological event logs with timestamps (leak detections, resets, surges).
+    """
+    try:
+        events = genai.get_recent_events(limit=limit)
+        return {"status": "success", "count": len(events), "events": events}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to fetch events: {str(e)}")
+
+@app.post("/events")
+def create_event(req: CreateEventRequest):
+    """
+    Logs an operational or simulation event into the persistent event log.
+    """
+    try:
+        event = genai.log_event(
+            event_type=req.event_type,
+            severity=req.severity or "NORMAL",
+            node_id=req.node_id,
+            leak_area=req.leak_area,
+            pressure_drop=req.pressure_drop,
+            confidence=req.confidence,
+            details=req.details,
+            simulation_hour=req.simulation_hour or 12
+        )
+        return {"status": "success", "event": event}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to log event: {str(e)}")
 
 if __name__ == "__main__":
     uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=True)

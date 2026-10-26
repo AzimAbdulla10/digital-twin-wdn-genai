@@ -1,4 +1,4 @@
-import type { NetworkTopology, SimulationResults, MLPrediction, DemandForecastResponse, AskAIResponse } from './types';
+import type { NetworkTopology, SimulationResults, MLPrediction, DemandForecastResponse, AskAIResponse, NetworkEventLog } from './types';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
@@ -120,4 +120,46 @@ export async function sendTelegramAlert(payload: {
   }
   return res.json();
 }
+
+export async function fetchEventLogs(limit: number = 50): Promise<NetworkEventLog[]> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/events?limit=${limit}`);
+    if (!res.ok) {
+      return [];
+    }
+    const data = await res.json();
+    return data.events || [];
+  } catch (err) {
+    console.warn('Failed to load event logs:', err);
+    return [];
+  }
+}
+
+export async function recordEventLog(event: {
+  event_type: string;
+  severity?: string;
+  node_id?: string | null;
+  leak_area?: number | null;
+  pressure_drop?: number | null;
+  confidence?: number | null;
+  details: string;
+  simulation_hour?: number;
+}): Promise<NetworkEventLog | null> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/events`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(event),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data.event || null;
+  } catch (err) {
+    console.warn('Failed to record event log:', err);
+    return null;
+  }
+}
+
 
