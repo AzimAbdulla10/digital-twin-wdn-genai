@@ -3,9 +3,6 @@ import katex from 'katex';
 import {
   BookOpen,
   Sigma,
-  Activity,
-  Copy,
-  Check,
   ArrowLeft,
 } from 'lucide-react';
 
@@ -198,17 +195,10 @@ interface EngineeringFormulationsViewProps {
 
 export const EngineeringFormulationsView: React.FC<EngineeringFormulationsViewProps> = ({ onBack }) => {
   const [activeCategory, setActiveCategory] = useState<'all' | 'hydraulics' | 'ml' | 'forecasting' | 'disambiguation'>('all');
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const filteredFormulas = activeCategory === 'all'
     ? FORMULAS
     : FORMULAS.filter((f) => f.category === activeCategory);
-
-  const handleCopyLatex = (id: string, latex: string) => {
-    navigator.clipboard.writeText(latex);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -232,18 +222,6 @@ export const EngineeringFormulationsView: React.FC<EngineeringFormulationsViewPr
               <h2 className="text-xl font-bold text-zinc-100 tracking-tight">
                 Formulas
               </h2>
-            </div>
-          </div>
-
-          {/* Quick Metrics */}
-          <div className="flex items-center gap-4 text-xs font-mono">
-            <div className="bg-[#09090b] px-3 py-1.5 rounded-md border border-zinc-800">
-              <span className="text-zinc-500 mr-2">Solvers:</span>
-              <span className="text-cyan-400 font-semibold">EPANET 2.2 / GGA</span>
-            </div>
-            <div className="bg-[#09090b] px-3 py-1.5 rounded-md border border-zinc-800">
-              <span className="text-zinc-500 mr-2">ML Engines:</span>
-              <span className="text-emerald-400 font-semibold">RF (96.4%) + HGB (98.4%)</span>
             </div>
           </div>
         </div>
@@ -281,48 +259,28 @@ export const EngineeringFormulationsView: React.FC<EngineeringFormulationsViewPr
         {filteredFormulas.map((formula) => (
           <div
             key={formula.id}
-            className="bg-[#000000]/90 rounded-lg border border-zinc-800 p-5 flex flex-col justify-between hover:border-zinc-700 transition-all duration-300"
+            className="bg-[#000000]/90 rounded-lg border border-zinc-800 p-5 hover:border-zinc-700 transition-all duration-300"
           >
             <div>
               {/* Card Header */}
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
-                        formula.category === 'hydraulics'
-                          ? 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30'
-                          : formula.category === 'ml'
-                          ? 'bg-purple-500/10 text-purple-300 border-purple-500/30'
-                          : formula.category === 'forecasting'
-                          ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
-                          : 'bg-amber-500/10 text-amber-300 border-amber-500/30'
-                      }`}
-                    >
-                      {formula.category}
-                    </span>
-                    <h3 className="text-sm font-bold text-zinc-100">{formula.title}</h3>
-                  </div>
-                  <p className="text-xs text-zinc-400 mt-0.5">{formula.subtitle}</p>
+              <div className="mb-3">
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
+                      formula.category === 'hydraulics'
+                        ? 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30'
+                        : formula.category === 'ml'
+                        ? 'bg-purple-500/10 text-purple-300 border-purple-500/30'
+                        : formula.category === 'forecasting'
+                        ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+                        : 'bg-amber-500/10 text-amber-300 border-amber-500/30'
+                    }`}
+                  >
+                    {formula.category}
+                  </span>
+                  <h3 className="text-sm font-bold text-zinc-100">{formula.title}</h3>
                 </div>
-
-                <button
-                  onClick={() => handleCopyLatex(formula.id, formula.latex)}
-                  title="Copy LaTeX formula"
-                  className="flex items-center gap-1 px-2 py-1 rounded bg-[#09090b] hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 text-[11px] transition-all cursor-pointer"
-                >
-                  {copiedId === formula.id ? (
-                    <>
-                      <Check className="w-3 h-3 text-emerald-400" />
-                      <span className="text-emerald-400 font-mono">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      <span className="font-mono">LaTeX</span>
-                    </>
-                  )}
-                </button>
+                <p className="text-xs text-zinc-400 mt-0.5">{formula.subtitle}</p>
               </div>
 
               {/* Rendered KaTeX Equation Block */}
@@ -364,15 +322,6 @@ export const EngineeringFormulationsView: React.FC<EngineeringFormulationsViewPr
                   </p>
                 </div>
               </div>
-            </div>
-
-            {/* Code Implementation Anchor */}
-            <div className="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500 font-mono">
-              <span className="flex items-center gap-1.5">
-                <Activity className="w-3.5 h-3.5 text-zinc-400" />
-                <span>{formula.codeContext}</span>
-              </span>
-              <span className="text-zinc-600">Active Pipeline</span>
             </div>
           </div>
         ))}
