@@ -229,17 +229,9 @@ export const EngineeringFormulationsView: React.FC<EngineeringFormulationsViewPr
               <Sigma className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-zinc-100 tracking-tight">
-                  Mathematical Formulations & Cyber-Physical Methodology
-                </h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                  Open Verification
-                </span>
-              </div>
-              <p className="text-xs text-zinc-400 mt-0.5">
-                Transparent governing equations, ML feature transformations, and physical laws running in HydroTwin AI
-              </p>
+              <h2 className="text-base font-bold text-zinc-100 tracking-tight">
+                Formulas
+              </h2>
             </div>
           </div>
 
