@@ -229,7 +229,7 @@ export const EngineeringFormulationsView: React.FC<EngineeringFormulationsViewPr
               <Sigma className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-zinc-100 tracking-tight">
+              <h2 className="text-xl font-bold text-zinc-100 tracking-tight">
                 Formulas
               </h2>
             </div>
