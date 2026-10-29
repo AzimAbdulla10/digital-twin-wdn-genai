@@ -1,18 +1,19 @@
 # HydroTwin AI: Cyber-Physical Water Distribution Network Digital Twin
 
-HydroTwin AI is an end-to-end cyber-physical digital twin and decision-support system for municipal water distribution networks (WDNs). It couples physical hydraulic modeling via EPANET and WNTR with machine learning for real-time anomaly detection, weather-correlated urban demand forecasting on empirical benchmark data, generative AI operational advisory, and automated incident alerting.
+HydroTwin AI is an end-to-end cyber-physical digital twin and decision-support system for municipal water distribution networks (WDNs). It couples physical hydraulic modeling via EPANET and WNTR with machine learning for real-time anomaly detection, weather-correlated urban demand forecasting on empirical benchmark data, generative AI operational advisory, automated incident alerting, and persistent chronological event auditing.
 
 ---
 
 ## Architectural Overview
 
-The system bridges physical physics-based simulation and data-driven intelligence through four interconnected components:
+The system bridges physics-based hydraulic simulation and data-driven intelligence through six interconnected components:
 
 1. **Hydraulic Simulation Engine**: Pressure-driven and demand-driven simulation of the EPANET Net1 topology using WNTR (Water Network Tool for Resilience). Computes nodal pressures, pipe flow velocities, and tank storage dynamics over 24-hour cycles.
 2. **Machine Learning Anomaly Detection**: A Scikit-Learn Random Forest ensemble classifier trained on multi-sensor spatial pressure deficit vectors to isolate and localize pipe breaches with high accuracy.
-3. **Climatological Demand Forecasting**: A HistGradientBoosting regression pipeline trained on 19,679 continuous hours of Chennai municipal District Metered Area (DMA) consumption records, mapping ambient temperature and calendar patterns to diurnal withdrawal curves.
+3. **Climatological Demand Forecasting**: A HistGradientBoosting regression pipeline trained on continuous hours of Chennai municipal District Metered Area (DMA) consumption records, mapping ambient temperature and calendar patterns to diurnal withdrawal curves.
 4. **Autonomous Notification Engine**: Background dispatch service integrating with the Telegram Bot API to deliver incident notifications when leak probability exceeds 50%, with debouncing to suppress duplicate alerts.
-5. **Generative AI Advisory & Formulations Reference**: Context-injected LLM triage assistant powered by Google Gemini (with offline deterministic fallback) and a dedicated KaTeX-rendered mathematical reference detailing governing equations.
+5. **Generative AI Advisory & Formulations Reference**: Context-injected LLM triage assistant powered by Google Gemini (with offline deterministic fallback) and a dedicated KaTeX-rendered mathematical reference detailing governing physical and statistical equations.
+6. **Chronological Event Audit & Persistence Engine**: SQLite-backed operational event logging that automatically captures timestamped leak detections, baseline resets, pressure deficit signatures, and operator actions with full JSON export capabilities.
 
 ---
 
@@ -38,6 +39,11 @@ Incident response advisory interface injecting real-time WNTR simulation context
 
 ![GenAI Operator Assistant](docs/screenshots/genai_assistant.png)
 
+### 5. Timestamped Event Audit Log
+Slide-over audit trail capturing chronological telemetry events, localized breach notifications, model confidence metrics, and one-click JSON export.
+
+![Timestamped Event Audit Log](docs/screenshots/event_log.png)
+
 ---
 
 ## Core Features
@@ -46,9 +52,10 @@ Incident response advisory interface injecting real-time WNTR simulation context
 - **Controlled Leak Sandbox**: Parameterized orifice burst simulation (area 0.001 to 0.015 m2) at target junctions with baseline comparison.
 - **Dual-Model Disambiguation**: Differentiates between localized physical pipe breaches and widespread thermal demand surges caused by heatwaves.
 - **24-Hour Forward Risk Assessment**: Evaluates lowest predicted junction head, Tank 2 drawdown risks, and total volume delivery under varying temperatures (10 C to 42 C).
-- **Plain-Language AI Summaries**: Translates complex hydraulic engineering parameters into 3 concise status points (Water Pressure, Pipe Status, Action Required).
-- **Autonomous Telegram Alerting**: Immediate webhook dispatch to field crews via Telegram (@HydroTwinBot) with 4-second anti-spam deduplication.
-- **Academic Mathematical Reference**: Detailed variable legends, LaTeX copy functionality, and backend code tracing for all governing equations.
+- **Plain-Language AI Summaries**: Side-docked overview card translating complex hydraulic engineering parameters into concise status points (Water Pressure, Pipe Status, Action Required).
+- **Timestamped Event Audit Drawer**: Slide-over panel tracking chronological leak detections, severity levels (Critical, Elevated, Nominal), localized junction badges, and one-click JSON export for regulatory compliance.
+- **Autonomous Telegram Alerting**: Immediate webhook dispatch to field crews via Telegram (@HydroTwinBot) with anti-spam deduplication.
+- **Academic Mathematical Reference**: Dedicated formulations page rendering governing fluid dynamics and machine learning equations with KaTeX.
 
 ---
 
@@ -68,8 +75,22 @@ Where:
 - D = Pipe diameter (m)
 - Q = Flow rate (m3/s)
 
+### Nodal Mass Continuity (Kirchhoff's First Law)
+Enforces conservation of fluid mass at network junctions:
+
+```
+sum(Q_in) - sum(Q_out) = q_base * M(t) + q_leak(t)
+```
+
+Where:
+- sum(Q_in) = Total volumetric inflow rate entering junction (L/s)
+- sum(Q_out) = Total volumetric outflow rate exiting junction (L/s)
+- q_base = Nominal base consumer demand (L/s)
+- M(t) = Diurnal time pattern multiplier factor
+- q_leak(t) = Pressure-dependent orifice rupture loss (L/s)
+
 ### Torricelli Orifice Leak Equation
-Calculates pressure-dependent discharge through physical fractures:
+Calculates pressure-dependent discharge through physical pipe ruptures:
 
 ```
 Q_leak = C_d * A_orifice * sqrt(2 * g * max(0, H_j - E_j))
@@ -89,6 +110,19 @@ x = [ P_10, ..., P_32, Delta_P_10, ..., Delta_P_32 ] in R^18
 Delta_P_i = P_baseline,i(t) - P_actual,i(t)
 ```
 
+### Demand Forecasting Formulation
+Gradient-boosted regression modeling urban demand with harmonic cyclical transforms:
+
+```
+D_hat(t, T, w) = sum( f_m( Hour_t, T, w, sin(2*pi*t/24), cos(2*pi*t/24) ) )
+```
+
+Where:
+- D_hat(t) = Predicted municipal demand withdrawal rate (L/s)
+- T = Ambient temperature (C)
+- w = Weekend binary indicator flag (0 = Weekday, 1 = Weekend)
+- sin/cos = Continuous cyclical harmonic encodings
+
 ---
 
 ## Technology Stack
@@ -98,6 +132,7 @@ Delta_P_i = P_baseline,i(t) - P_actual,i(t)
 - **Hydraulic Engine**: WNTR (Water Network Tool for Resilience), EPANET 2.2
 - **Machine Learning**: Scikit-Learn (RandomForestClassifier, HistGradientBoostingRegressor, Joblib)
 - **Data Processing**: NumPy, Pandas
+- **Database & Persistence**: SQLite (digital_twin_incidents.db for event and advisory logs)
 - **GenAI Integration**: Google GenAI SDK (Gemini 2.5 Flash / Flash Lite)
 - **Notifications**: Telegram Bot API via Requests
 
@@ -112,7 +147,6 @@ Delta_P_i = P_baseline,i(t) - P_actual,i(t)
 
 ---
 
-
 ## API Endpoints Reference
 
 | Method | Endpoint | Description |
@@ -125,7 +159,9 @@ Delta_P_i = P_baseline,i(t) - P_actual,i(t)
 | `GET` | `/forecast-demand` | 24-hour municipal demand forecast with 95% confidence bounds |
 | `POST` | `/ask-ai` | Context-aware operational advisor powered by Gemini |
 | `POST` | `/send-telegram-alert` | Dispatches emergency alert to field crew via Telegram bot |
-| `GET` | `/ai-incidents` | Historical incident triage logs and audit records |
+| `GET` | `/events` | Retrieves persistent chronological telemetry and operational audit logs |
+| `POST` | `/events` | Records new operational events into persistent SQLite audit log |
+| `GET` | `/ai-incidents` | Historical incident triage logs and advisory history |
 
 ---
 
