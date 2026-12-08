@@ -15,8 +15,7 @@ app = FastAPI(title="Water Distribution Network Digital Twin API")
 # Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # For local prototyping, allow all origins
-    allow_credentials=True,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -43,7 +42,6 @@ class AskAIRequest(BaseModel):
     disambiguation: Optional[Dict[str, Any]] = None
 
 class TelegramAlertRequest(BaseModel):
-    message: Optional[str] = None
     leak_node_id: Optional[str] = "12"
     leak_area: Optional[float] = 0.005
     pressure_drop: Optional[float] = 26.4
@@ -106,6 +104,8 @@ def inject_leak(request: LeakRequest):
     """
     Simulates a leak at the given node ID driven by ML demand forecast and returns updated pressures, flows, and ML leak detection.
     """
+    if request.node_id not in ai.JUNCTIONS:
+        raise HTTPException(status_code=422, detail=f"Leaks can only be injected at junctions {', '.join(ai.JUNCTIONS)}.")
     try:
         temp = request.temperature if request.temperature is not None else 24.0
         weekend = request.is_weekend if request.is_weekend is not None else 0
@@ -216,15 +216,13 @@ def send_telegram_alert(request: TelegramAlertRequest):
     Dispatches a free instant emergency Telegram notification to field operators via @HydroTwinBot.
     """
     try:
-        msg = request.message
-        if not msg:
-            msg = notifications.format_telegram_leak_alert(
-                leak_node_id=request.leak_node_id or "12",
-                leak_area=request.leak_area or 0.005,
-                pressure_drop=request.pressure_drop or 26.4,
-                confidence=request.confidence or 96.4,
-                temperature=request.temperature or 28.0
-            )
+        msg = notifications.format_telegram_leak_alert(
+            leak_node_id=request.leak_node_id or "12",
+            leak_area=request.leak_area or 0.005,
+            pressure_drop=request.pressure_drop or 26.4,
+            confidence=request.confidence or 96.4,
+            temperature=request.temperature or 28.0
+        )
         result = notifications.send_telegram_alert(message=msg)
         return result
     except Exception as e:
@@ -283,4 +281,4 @@ def create_event(req: CreateEventRequest):
         raise HTTPException(status_code=500, detail=f"Failed to log event: {str(e)}")
 
 if __name__ == "__main__":
-    uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=True)

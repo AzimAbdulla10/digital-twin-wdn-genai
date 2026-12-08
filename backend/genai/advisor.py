@@ -66,7 +66,7 @@ def _build_telemetry_prompt(
 - **Ambient Conditions:** {temperature}°C ambient temperature
 - **Random Forest Leak Diagnostic:**
   - Status: {'[CRITICAL] ACTIVE PIPE RUPTURE DETECTED' if is_leak else '[NOMINAL] EQUILIBRIUM'}
-  - Localized Node: Junction J{detected_node} if is_leak else 'None (All Nominal)'
+  - Localized Node: {f'Junction J{detected_node}' if is_leak else 'None (All Nominal)'}
   - ML Confidence: {prob:.1f}% Certainty
   - Max Observed Pressure Deficit: -{drop:.1f} meters
   - Diagnostic Severity: {severity}

@@ -43,6 +43,7 @@ export const App: React.FC = () => {
   const [selectedNode, setSelectedNode] = useState<NetworkNode | null>(null);
   const [selectedLink, setSelectedLink] = useState<NetworkLink | null>(null);
   const [leakNodeId, setLeakNodeId] = useState<string | null>(null);
+  const [leakArea, setLeakArea] = useState<number>(0.005);
   const [currentTimestep, setCurrentTimestep] = useState<number>(12); // Hour 12:00 noon
   
   // Event Log Drawer State
@@ -169,7 +170,7 @@ export const App: React.FC = () => {
 
       if (leakNodeId) {
         // If leak active, re-simulate leak under new weather condition
-        const leakSim = await injectLeak(leakNodeId, 0.005, newTemp, newWeekend);
+        const leakSim = await injectLeak(leakNodeId, leakArea, newTemp, newWeekend);
         setCurrentResults(leakSim);
         if (leakSim.ai_detection) setLiveMLPrediction(leakSim.ai_detection);
       } else {
@@ -189,6 +190,7 @@ export const App: React.FC = () => {
       setIsLoading(true);
       setError(null);
       setLeakNodeId(nodeId);
+      setLeakArea(leakArea);
 
       const node = topology?.nodes.find((n) => n.id === nodeId);
       if (node) setSelectedNode(node);

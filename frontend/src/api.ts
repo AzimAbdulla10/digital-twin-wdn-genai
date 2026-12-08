@@ -95,7 +95,6 @@ export async function askAIAssistant(payload: {
 }
 
 export async function sendTelegramAlert(payload: {
-  message?: string;
   leak_node_id?: string;
   leak_area?: number;
   pressure_drop?: number;
