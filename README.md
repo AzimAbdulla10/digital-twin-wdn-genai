@@ -35,7 +35,7 @@ Transparent physics and mathematical formulations rendered with KaTeX, covering 
 ![Mathematical Formulations](docs/screenshots/formulations.png)
 
 ### 4. GenAI Operator Decision Support
-Incident response advisory interface injecting real-time WNTR simulation context and anomaly vectors into Google Gemini for operational guidance.
+Incident response advisory interface injecting real-time WNTR simulation context, anomaly vectors, and the leak vs demand surge assessment into Google Gemini for operational guidance.
 
 ![GenAI Operator Assistant](docs/screenshots/genai_assistant.png)
 
@@ -54,7 +54,7 @@ Slide-over audit trail capturing chronological telemetry events, localized breac
 - **24-Hour Forward Risk Assessment**: Evaluates lowest predicted junction head, Tank 2 drawdown risks, and total volume delivery under varying temperatures (10 C to 42 C).
 - **Plain-Language AI Summaries**: Side-docked overview card translating complex hydraulic engineering parameters into concise status points (Water Pressure, Pipe Status, Action Required).
 - **Timestamped Event Audit Drawer**: Slide-over panel tracking chronological leak detections, severity levels (Critical, Elevated, Nominal), localized junction badges, and one-click JSON export for regulatory compliance.
-- **Autonomous Telegram Alerting**: Immediate webhook dispatch to field crews via Telegram (@HydroTwinBot) with anti-spam deduplication.
+- **Autonomous Telegram Alerting**: Immediate webhook dispatch to field crews via Telegram (@HydroTwinBot) with anti-spam deduplication. Alerts that Telegram rejects as invalid Markdown are resent as plain text.
 - **Academic Mathematical Reference**: Dedicated formulations page rendering governing fluid dynamics and machine learning equations with KaTeX.
 
 ---
@@ -159,9 +159,23 @@ Where:
 | `GET` | `/forecast-demand` | 24-hour municipal demand forecast with 95% confidence bounds |
 | `POST` | `/ask-ai` | Context-aware operational advisor powered by Gemini |
 | `POST` | `/send-telegram-alert` | Dispatches emergency alert to field crew via Telegram bot |
-| `GET` | `/events` | Retrieves persistent chronological telemetry and operational audit logs |
+| `GET` | `/events` | Retrieves persistent chronological telemetry and operational audit logs (`limit` 1 to 500, default 50) |
 | `POST` | `/events` | Records new operational events into persistent SQLite audit log |
-| `GET` | `/ai-incidents` | Historical incident triage logs and advisory history |
+| `GET` | `/ai-incidents` | Historical incident triage logs and advisory history (`limit` 1 to 500, default 20) |
+
+Server errors return a short generic message. The underlying exception is written to the backend log rather than sent to the client.
+
+---
+
+## Running the Tests
+
+The backend has a pytest suite covering the main API endpoints: network topology, baseline simulation, leak injection and detection, the event log, demand forecasting, and Telegram alert text. Telegram calls are stubbed out and each test uses a temporary SQLite database, so no alerts are sent and the real event log is untouched.
+
+```bash
+cd backend
+pip install -r requirements.txt -r requirements-dev.txt
+pytest
+```
 
 ---
 
