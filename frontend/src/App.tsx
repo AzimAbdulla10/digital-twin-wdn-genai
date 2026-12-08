@@ -188,13 +188,14 @@ export const App: React.FC = () => {
     try {
       setIsLoading(true);
       setError(null);
-      setLeakNodeId(nodeId);
-      setLeakArea(leakArea);
 
       const node = topology?.nodes.find((n) => n.id === nodeId);
       if (node) setSelectedNode(node);
 
       const sim = await injectLeak(nodeId, leakArea, temperature, isWeekend);
+      // Only mark the leak active once the backend has simulated it
+      setLeakNodeId(nodeId);
+      setLeakArea(leakArea);
       setCurrentResults(sim);
       if (sim.ai_detection) {
         setLiveMLPrediction(sim.ai_detection);
