@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, Dict, Any
@@ -229,7 +229,7 @@ def send_telegram_alert(request: TelegramAlertRequest):
         raise HTTPException(status_code=500, detail=f"Telegram notification dispatch failed: {str(e)}")
 
 @app.get("/ai-incidents")
-def get_ai_incidents(limit: Optional[int] = 20):
+def get_ai_incidents(limit: int = Query(20, ge=1, le=500)):
     """
     Retrieves recent SQLite incident logs and operator advisory history.
     """
@@ -250,7 +250,7 @@ class CreateEventRequest(BaseModel):
     simulation_hour: Optional[int] = 12
 
 @app.get("/events")
-def get_events(limit: Optional[int] = 50):
+def get_events(limit: int = Query(50, ge=1, le=500)):
     """
     Retrieves chronological event logs with timestamps (leak detections, resets, surges).
     """
