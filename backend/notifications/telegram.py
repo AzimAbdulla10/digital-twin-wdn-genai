@@ -52,6 +52,13 @@ def send_telegram_alert(
     try:
         response = requests.post(url, json=payload, timeout=10)
         res_json = response.json()
+        # Markdown in the text (such as an underscore in a node id) can fail to parse;
+        # send it again as plain text rather than dropping the alert
+        if response.status_code == 400 and "parse entities" in res_json.get("description", ""):
+            logger.warning("[Telegram] Markdown rejected, resending as plain text.")
+            payload.pop("parse_mode")
+            response = requests.post(url, json=payload, timeout=10)
+            res_json = response.json()
         if response.status_code == 200 and res_json.get("ok"):
             _LAST_DISPATCH_TIME = time.time()
             _LAST_DISPATCH_KEY = msg_key
