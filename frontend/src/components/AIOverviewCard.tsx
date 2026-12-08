@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { Bot, Sparkles, RefreshCw, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Bot, RefreshCw, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { askAIAssistant } from '../api';
 
 interface AIOverviewCardProps {
@@ -130,32 +130,27 @@ Points to cover:
 
   return (
     <div
-      className={`rounded-lg border transition-all ${
+      className={`rounded-xl border transition-colors ${
         isCritical
-          ? 'bg-rose-950/20 border-rose-500/30'
-          : 'bg-[#000000]/90 border-zinc-800'
-      } p-5 flex flex-col shadow-sm`}
+          ? 'bg-ink-2 border-breach/30'
+          : 'bg-ink-2 border-line'
+      } p-5 flex flex-col `}
     >
       {/* Card Header */}
       <div className="flex items-center justify-between gap-3 mb-3">
         <div className="flex items-center gap-2">
           <div
-            className={`p-1.5 rounded-md border ${
-              isCritical
-                ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
-                : 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20'
-            }`}
+            className="p-1.5 rounded-md border bg-ink-3 text-fg-2 border-line"
           >
             <Bot className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-semibold text-zinc-100 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+              <h3 className="text-sm font-medium text-fg">
                 {cardTitle}
               </h3>
             </div>
-            <p className="text-[11px] text-zinc-400 font-mono">
+            <p className="text-[11px] text-fg-2 font-mono">
               {modelUsed} • Easy Overview
             </p>
           </div>
@@ -163,12 +158,12 @@ Points to cover:
 
         <div className="flex items-center gap-2">
           {isCritical ? (
-            <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-300 font-semibold font-mono animate-pulse">
+            <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-breach/10 border border-breach/30 text-breach font-medium font-mono">
               <AlertCircle className="w-3 h-3" />
               Pipe Leak
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono">
+            <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-ok/10 border border-ok/20 text-ok font-mono">
               <CheckCircle2 className="w-3 h-3" />
               All Clear
             </span>
@@ -178,31 +173,31 @@ Points to cover:
             onClick={generateOverview}
             disabled={isLoading}
             title="Refresh Summary"
-            className="p-1.5 rounded-md bg-[#09090b] hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white transition-all disabled:opacity-40 cursor-pointer"
+            className="p-1.5 rounded-md bg-ink-1 hover:bg-ink-3 border border-line text-fg-2 hover:text-fg transition-colors disabled:opacity-40 cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-cyan-400' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
           </button>
         </div>
       </div>
 
       {/* Body Content */}
-      <div className="flex-1 bg-[#09090b]/80 border border-zinc-800/80 rounded-md p-3.5 text-xs text-zinc-300 leading-relaxed min-h-[96px] flex flex-col justify-center">
+      <div className="flex-1 bg-ink-1 border border-line rounded-lg p-4 text-xs text-fg-2 leading-relaxed min-h-[96px] flex flex-col justify-center">
         {isLoading ? (
-          <div className="flex items-center gap-2.5 text-zinc-400 py-3">
-            <RefreshCw className="w-4 h-4 animate-spin text-cyan-400" />
+          <div className="flex items-center gap-2.5 text-fg-2 py-3">
+            <RefreshCw className="w-4 h-4 animate-spin text-fg-3" />
             <span className="text-xs">Analyzing network and simplifying summary...</span>
           </div>
         ) : overviewText ? (
-          <div className="prose prose-invert prose-xs max-w-none text-zinc-200 space-y-1.5 [&>ul]:space-y-1.5 [&>ul]:pl-3.5 [&>p]:leading-relaxed text-[12px]">
+          <div className="prose prose-invert prose-xs max-w-none text-fg space-y-1.5 [&>ul]:space-y-1.5 [&>ul]:pl-3.5 [&>p]:leading-relaxed text-xs">
             <ReactMarkdown>{overviewText}</ReactMarkdown>
           </div>
         ) : (
-          <p className="text-zinc-500 text-xs">Waiting for live network telemetry...</p>
+          <p className="text-fg-3 text-xs">Waiting for live network telemetry...</p>
         )}
       </div>
 
       {/* Card Footer */}
-      <div className="mt-3 pt-2.5 border-t border-zinc-800/60 flex items-center justify-between text-[10px] text-zinc-500 font-mono">
+      <div className="mt-3 pt-3 border-t border-line flex items-center justify-between text-[11px] text-fg-3 font-mono">
         <span>Simplified for operators</span>
         {lastRefreshedTime && <span>Updated {lastRefreshedTime}</span>}
       </div>

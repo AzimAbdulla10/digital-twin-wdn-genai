@@ -177,13 +177,13 @@ const MathFormula: React.FC<{ math: string; displayMode?: boolean }> = ({ math, 
         throwOnError: false,
       });
     } catch (e) {
-      return `<span class="text-red-400 font-mono">${math}</span>`;
+      return `<span class="text-breach font-mono">${math}</span>`;
     }
   }, [math, displayMode]);
 
   return (
     <div
-      className="katex-rendered overflow-x-auto py-1 text-zinc-100 flex items-center justify-center"
+      className="katex-rendered overflow-x-auto py-1 text-fg flex items-center justify-center"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
@@ -203,23 +203,23 @@ export const EngineeringFormulationsView: React.FC<EngineeringFormulationsViewPr
   return (
     <div className="flex flex-col gap-6">
       {/* Top Banner */}
-      <div className="bg-[#000000]/90 rounded-lg border border-zinc-800 p-6 shadow-md">
+      <div className="bg-ink-2 rounded-xl border border-line p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             {onBack && (
               <button
                 onClick={onBack}
-                className="p-2 rounded-md bg-[#09090b] hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white transition-all cursor-pointer"
+                className="p-2 rounded-md bg-ink-1 hover:bg-ink-3 border border-line text-fg-2 hover:text-fg transition-colors cursor-pointer"
                 title="Back to Dashboard"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
             )}
-            <div className="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-ink-3 text-fg-2 border border-line flex items-center justify-center">
               <Sigma className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-zinc-100 tracking-tight">
+              <h2 className="text-xl font-medium text-fg">
                 Formulas
               </h2>
             </div>
@@ -227,8 +227,8 @@ export const EngineeringFormulationsView: React.FC<EngineeringFormulationsViewPr
         </div>
 
         {/* Category Filters */}
-        <div className="mt-5 pt-4 border-t border-zinc-800/80 flex items-center gap-2 flex-wrap">
-          <span className="text-xs text-zinc-400 font-medium mr-1">Filter Domain:</span>
+        <div className="mt-5 pt-4 border-t border-line flex items-center gap-2 flex-wrap">
+          <span className="text-xs text-fg-2 font-medium mr-1">Filter Domain:</span>
           {(
             [
               { id: 'all', label: 'All Formulations', count: FORMULAS.length },
@@ -241,14 +241,14 @@ export const EngineeringFormulationsView: React.FC<EngineeringFormulationsViewPr
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                 activeCategory === cat.id
-                  ? 'bg-white text-black font-semibold shadow-sm'
-                  : 'bg-[#09090b] hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 border border-zinc-800'
+                  ? 'bg-ink-3 text-fg border border-line-2'
+                  : 'bg-ink-1 hover:bg-ink-3 text-fg-2 hover:text-fg border border-line'
               }`}
             >
               <span>{cat.label}</span>
-              <span className="ml-1.5 text-[10px] opacity-60 font-mono">({cat.count})</span>
+              <span className="ml-1.5 text-[11px] opacity-60 font-mono">({cat.count})</span>
             </button>
           ))}
         </div>
@@ -259,49 +259,45 @@ export const EngineeringFormulationsView: React.FC<EngineeringFormulationsViewPr
         {filteredFormulas.map((formula) => (
           <div
             key={formula.id}
-            className="bg-[#000000]/90 rounded-lg border border-zinc-800 p-5 hover:border-zinc-700 transition-all duration-300"
+            className="bg-ink-2 rounded-xl border border-line p-5 hover:border-line-2 transition-colors"
           >
             <div>
               {/* Card Header */}
               <div className="mb-3">
                 <div className="flex items-center gap-2">
                   <span
-                    className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
+                    className={`text-[11px] font-mono uppercase px-2 py-0.5 rounded border ${
                       formula.category === 'hydraulics'
-                        ? 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30'
-                        : formula.category === 'ml'
-                        ? 'bg-purple-500/10 text-purple-300 border-purple-500/30'
-                        : formula.category === 'forecasting'
-                        ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
-                        : 'bg-amber-500/10 text-amber-300 border-amber-500/30'
+                        ? 'bg-accent/10 text-accent border-accent/30'
+                        : 'bg-ink-3 text-fg-2 border-line'
                     }`}
                   >
                     {formula.category}
                   </span>
-                  <h3 className="text-sm font-bold text-zinc-100">{formula.title}</h3>
+                  <h3 className="text-sm font-medium text-fg">{formula.title}</h3>
                 </div>
-                <p className="text-xs text-zinc-400 mt-0.5">{formula.subtitle}</p>
+                <p className="text-xs text-fg-2 mt-0.5">{formula.subtitle}</p>
               </div>
 
               {/* Rendered KaTeX Equation Block */}
-              <div className="bg-[#09090b] border border-zinc-800/90 rounded-md p-4 my-3 flex items-center justify-center text-center overflow-x-auto min-h-[72px]">
+              <div className="bg-ink-1 border border-line rounded-md p-4 my-3 flex items-center justify-center text-center overflow-x-auto min-h-[72px]">
                 <MathFormula math={formula.latex} displayMode={true} />
               </div>
 
               {/* Variable Legend Table */}
               <div className="mb-4">
-                <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block mb-2">
+                <span className="text-[11px] font-medium text-fg-3 uppercase block mb-2">
                   Variable Definitions
                 </span>
-                <div className="space-y-1.5 bg-[#09090b]/60 rounded-md p-2.5 border border-zinc-800/70">
+                <div className="space-y-1 bg-ink-1 rounded-md p-3 border border-line">
                   {formula.variables.map((v) => (
                     <div
                       key={v.symbol}
-                      className="grid grid-cols-12 text-xs py-0.5 border-b border-zinc-800/40 last:border-b-0"
+                      className="grid grid-cols-12 text-xs py-0.5 border-b border-line last:border-b-0"
                     >
-                      <div className="col-span-3 font-mono font-bold text-cyan-400">{v.symbol}</div>
-                      <div className="col-span-4 text-zinc-300">{v.name}</div>
-                      <div className="col-span-5 text-zinc-500 font-mono text-[11px] text-right truncate">
+                      <div className="col-span-3 font-mono font-medium text-fg">{v.symbol}</div>
+                      <div className="col-span-4 text-fg-2">{v.name}</div>
+                      <div className="col-span-5 text-fg-3 font-mono text-[11px] text-right truncate">
                         {v.unit}
                       </div>
                     </div>
@@ -312,12 +308,12 @@ export const EngineeringFormulationsView: React.FC<EngineeringFormulationsViewPr
               {/* Physical / Engineering Explanation */}
               <div className="space-y-2 text-xs leading-relaxed">
                 <div>
-                  <span className="font-semibold text-zinc-300 block mb-0.5">Physical Interpretation:</span>
-                  <p className="text-zinc-400 text-[11px] leading-relaxed">{formula.explanation}</p>
+                  <span className="font-medium text-fg-2 block mb-0.5">Physical Interpretation:</span>
+                  <p className="text-fg-2 text-[11px] leading-relaxed">{formula.explanation}</p>
                 </div>
                 <div>
-                  <span className="font-semibold text-zinc-300 block mb-0.5">Operational Application:</span>
-                  <p className="text-zinc-400 text-[11px] leading-relaxed">
+                  <span className="font-medium text-fg-2 block mb-0.5">Operational Application:</span>
+                  <p className="text-fg-2 text-[11px] leading-relaxed">
                     {formula.engineeringSignificance}
                   </p>
                 </div>
@@ -328,14 +324,14 @@ export const EngineeringFormulationsView: React.FC<EngineeringFormulationsViewPr
       </div>
 
       {/* Footer References & Standards */}
-      <div className="bg-[#000000]/90 rounded-lg border border-zinc-800 p-5 text-xs text-zinc-400 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-ink-2 rounded-xl border border-line p-5 text-xs text-fg-2 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-cyan-400" />
+          <BookOpen className="w-4 h-4 text-fg-3" />
           <span>
             Hydraulic standards compliant with <strong>US EPA EPANET 2.2</strong>, <strong>WNTR 1.2.0</strong>, and <strong>Indian Standard IS 10500</strong>.
           </span>
         </div>
-        <div className="text-[11px] text-zinc-500 font-mono">
+        <div className="text-[11px] text-fg-3 font-mono">
           HydroTwin Cyber-Physical Formulation Reference v2.4
         </div>
       </div>

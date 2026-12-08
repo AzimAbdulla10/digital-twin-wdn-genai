@@ -4,7 +4,7 @@ import {
   CloudRain,
   Calendar,
   Thermometer,
-  Sparkles,
+  Activity,
   Zap,
 } from 'lucide-react';
 import type { RiskAssessment } from '../types';
@@ -33,7 +33,7 @@ const PRESETS: ScenarioPreset[] = [
     label: 'Nominal Baseline (28°C)',
     temp: 28.0,
     isWeekend: 0,
-    icon: <Sparkles className="w-3.5 h-3.5 text-zinc-400" />,
+    icon: <Activity className="w-3.5 h-3.5" />,
     desc: 'Standard weekday diurnal demand in Chennai',
   },
   {
@@ -41,7 +41,7 @@ const PRESETS: ScenarioPreset[] = [
     label: 'Summer Heatwave (38°C)',
     temp: 38.0,
     isWeekend: 0,
-    icon: <Sun className="w-3.5 h-3.5 text-amber-400" />,
+    icon: <Sun className="w-3.5 h-3.5" />,
     desc: '+16% thermal surge & high tank draw-down',
   },
   {
@@ -49,7 +49,7 @@ const PRESETS: ScenarioPreset[] = [
     label: 'Monsoon Rainy Day (23°C)',
     temp: 23.0,
     isWeekend: 0,
-    icon: <CloudRain className="w-3.5 h-3.5 text-blue-400" />,
+    icon: <CloudRain className="w-3.5 h-3.5" />,
     desc: 'Reduced municipal consumption during rainfall',
   },
   {
@@ -57,7 +57,7 @@ const PRESETS: ScenarioPreset[] = [
     label: 'Weekend Peak (30°C)',
     temp: 30.0,
     isWeekend: 1,
-    icon: <Calendar className="w-3.5 h-3.5 text-purple-400" />,
+    icon: <Calendar className="w-3.5 h-3.5" />,
     desc: 'Shifted morning residential peak',
   },
 ];
@@ -71,14 +71,14 @@ export const ScenarioControlBar: React.FC<ScenarioControlBarProps> = ({
   isLoading,
 }) => {
   return (
-    <div className="bg-[#000000]/90 border-b border-zinc-800/80 px-6 py-2.5 flex flex-wrap items-center justify-between gap-4 shadow-md">
+    <div className="bg-ink-0 border-b border-line px-6 py-2 flex flex-wrap items-center justify-between gap-4">
       {/* Left: Section Title & Presets */}
       <div className="flex items-center gap-3 flex-wrap">
-        <div className="flex items-center gap-2 pr-3 border-r border-zinc-800">
-          <div className="p-1 rounded-lg bg-cyan-500/10 text-zinc-400 border border-cyan-500/20">
+        <div className="flex items-center gap-2 pr-3 border-r border-line">
+          <div className="p-1.5 rounded-md bg-ink-3 text-fg-2 border border-line">
             <Zap className="w-3.5 h-3.5" />
           </div>
-          <span className="text-xs font-semibold text-zinc-200 tracking-tight">
+          <span className="text-xs font-medium text-fg">
             Predictive Scenario:
           </span>
         </div>
@@ -93,10 +93,10 @@ export const ScenarioControlBar: React.FC<ScenarioControlBarProps> = ({
                 onClick={() => onScenarioChange(p.temp, p.isWeekend, p.id)}
                 disabled={isLoading}
                 title={p.desc}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 shadow-sm shadow-cyan-500/10'
-                    : 'bg-[#09090b]/90 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 border border-zinc-800'
+                    ? 'bg-ink-3 text-fg border border-line-2'
+                    : 'bg-ink-1 hover:bg-ink-3 text-fg-2 hover:text-fg border border-line'
                 }`}
               >
                 {p.icon}
@@ -110,11 +110,11 @@ export const ScenarioControlBar: React.FC<ScenarioControlBarProps> = ({
       {/* Right: Custom Environmental Controls & Quick Risk KPI */}
       <div className="flex items-center gap-4 flex-wrap">
         {/* Sliders Box */}
-        <div className="flex items-center gap-3 bg-[#09090b]/90 px-3 py-1 rounded-md border border-zinc-800 text-xs">
+        <div className="flex items-center gap-3 bg-ink-1 px-3 py-1 rounded-md border border-line text-xs">
           {/* Temperature Slider */}
           <div className="flex items-center gap-1.5">
-            <Thermometer className="w-3.5 h-3.5 text-amber-400" />
-            <span className="text-zinc-400">Temp:</span>
+            <Thermometer className="w-3.5 h-3.5 text-fg-3" />
+            <span className="text-fg-2">Temp:</span>
             <input
               type="range"
               min="10"
@@ -122,20 +122,20 @@ export const ScenarioControlBar: React.FC<ScenarioControlBarProps> = ({
               step="1"
               value={temperature}
               onChange={(e) => onScenarioChange(parseFloat(e.target.value), isWeekend, 'custom')}
-              className="w-20 accent-amber-400 bg-zinc-800 rounded-lg h-1.5 cursor-pointer"
+              className="w-20 accent-accent bg-ink-3 rounded-lg h-1.5 cursor-pointer"
             />
-            <span className="font-mono font-bold text-amber-300 w-9">{temperature}°C</span>
+            <span className="font-mono font-medium text-fg w-9">{temperature}°C</span>
           </div>
 
-          <span className="text-zinc-700">|</span>
+          <span className="w-px h-4 bg-line-2" />
 
           {/* Weekend Toggle */}
           <button
             onClick={() => onScenarioChange(temperature, isWeekend === 1 ? 0 : 1, 'custom')}
             className={`px-2 py-0.5 rounded text-[11px] font-medium border transition-colors cursor-pointer ${
               isWeekend === 1
-                ? 'bg-purple-500/20 border-purple-500/40 text-purple-300'
-                : 'bg-zinc-800 border-zinc-700 text-zinc-400 hover:text-zinc-200'
+                ? 'bg-ink-4 border-line-2 text-fg'
+                : 'bg-ink-3 border-line text-fg-2 hover:text-fg'
             }`}
           >
             {isWeekend === 1 ? 'Weekend' : 'Weekday'}
@@ -145,26 +145,26 @@ export const ScenarioControlBar: React.FC<ScenarioControlBarProps> = ({
         {/* 24h Risk Badge */}
         {riskAssessment && (
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-[11px] px-2.5 py-1 rounded-lg bg-[#09090b] border border-zinc-800 text-zinc-300 font-mono flex items-center gap-1.5">
-              <span className="text-zinc-500">Min P:</span>
+            <span className="text-[11px] px-2 py-1 rounded-md bg-ink-1 border border-line text-fg-2 font-mono flex items-center gap-1.5">
+              <span className="text-fg-3">Min P:</span>
               <span
                 className={
                   riskAssessment.min_pressure.status === 'ELEVATED_STRESS'
-                    ? 'text-amber-400 font-bold'
-                    : 'text-emerald-400 font-bold'
+                    ? 'text-surge font-medium'
+                    : 'text-fg font-medium'
                 }
               >
                 J{riskAssessment.min_pressure.node} ({riskAssessment.min_pressure.pressure_m}m @ {riskAssessment.min_pressure.hour})
               </span>
             </span>
 
-            <span className="text-[11px] px-2.5 py-1 rounded-lg bg-[#09090b] border border-zinc-800 text-zinc-300 font-mono flex items-center gap-1.5">
-              <span className="text-zinc-500">Tank 2:</span>
+            <span className="text-[11px] px-2 py-1 rounded-md bg-ink-1 border border-line text-fg-2 font-mono flex items-center gap-1.5">
+              <span className="text-fg-3">Tank 2:</span>
               <span
                 className={
                   riskAssessment.tank_reserve.status === 'DEPLETION_RISK'
-                    ? 'text-red-400 font-bold'
-                    : 'text-zinc-400 font-bold'
+                    ? 'text-breach font-medium'
+                    : 'text-fg-2 font-medium'
                 }
               >
                 {riskAssessment.tank_reserve.capacity_pct}% reserve

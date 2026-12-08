@@ -28,21 +28,21 @@ export const LeakControlPanel: React.FC<LeakControlPanelProps> = ({
   const presets = ['11', '12', '22', '31'];
 
   return (
-    <div className="w-full bg-[#000000]/90 rounded-lg border border-zinc-800 p-5 flex flex-col ">
+    <div className="w-full bg-ink-2 rounded-xl border border-line p-5 flex flex-col ">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20">
+          <div className="p-1.5 rounded-md bg-ink-3 text-fg-2 border border-line">
             <Flame className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-zinc-100">Leak Injection Sandbox</h3>
-            <p className="text-xs text-zinc-400">Simulate pipe burst anomalies via WNTR</p>
+            <h3 className="text-sm font-medium text-fg">Leak Injection Sandbox</h3>
+            <p className="text-xs text-fg-2">Simulate pipe burst anomalies via WNTR</p>
           </div>
         </div>
 
         {activeLeakNodeId && (
-          <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 font-semibold animate-pulse">
+          <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-breach/10 border border-breach/30 text-breach font-medium">
             Active: Node {activeLeakNodeId}
           </span>
         )}
@@ -50,7 +50,7 @@ export const LeakControlPanel: React.FC<LeakControlPanelProps> = ({
 
       {/* Preset Quick Buttons */}
       <div className="mb-4">
-        <label className="text-xs font-medium text-zinc-400 mb-1.5 block">Quick Presets</label>
+        <label className="text-xs font-medium text-fg-2 mb-1.5 block">Quick Presets</label>
         <div className="grid grid-cols-4 gap-2">
           {presets.map((p) => (
             <button
@@ -59,12 +59,12 @@ export const LeakControlPanel: React.FC<LeakControlPanelProps> = ({
                 setSelectedJunction(p);
               }}
               disabled={isLoading}
-              className={`py-1.5 px-2 rounded-lg text-xs font-mono font-medium transition-all border ${
+              className={`py-1.5 px-2 rounded-md text-xs font-mono font-medium transition-colors border ${
                 activeLeakNodeId === p
-                  ? 'bg-red-600/30 border-red-500 text-red-200'
+                  ? 'bg-breach/10 border-breach/40 text-breach'
                   : selectedJunction === p
-                  ? 'bg-cyan-500/20 border-cyan-500/50 text-cyan-200'
-                  : 'bg-[#09090b] border-zinc-800 text-zinc-300 hover:bg-zinc-800 hover:border-zinc-700'
+                  ? 'bg-accent/10 border-accent/40 text-accent'
+                  : 'bg-ink-1 border-line text-fg-2 hover:bg-ink-3 hover:text-fg'
               }`}
             >
               J{p}
@@ -76,12 +76,12 @@ export const LeakControlPanel: React.FC<LeakControlPanelProps> = ({
       {/* Target Junction Selector & Leak Area Slider */}
       <div className="space-y-3 mb-4">
         <div>
-          <label className="text-xs font-medium text-zinc-400 mb-1 block">Target Junction</label>
+          <label className="text-xs font-medium text-fg-2 mb-1 block">Target Junction</label>
           <select
             value={selectedJunction}
             onChange={(e) => setSelectedJunction(e.target.value)}
             disabled={isLoading}
-            className="w-full bg-[#09090b] border border-zinc-800 rounded-md px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:border-cyan-500 font-mono"
+            className="w-full bg-ink-1 border border-line rounded-md px-3 py-2 text-sm text-fg focus:outline-none focus:border-accent/40 font-mono"
           >
             {junctions
               .filter((j) => j.type === 'junction')
@@ -95,10 +95,10 @@ export const LeakControlPanel: React.FC<LeakControlPanelProps> = ({
 
         <div>
           <div className="flex items-center justify-between text-xs mb-1">
-            <span className="text-zinc-400 flex items-center gap-1">
-              <Sliders className="w-3 h-3 text-cyan-400" /> Leak Orifice Area
+            <span className="text-fg-2 flex items-center gap-1">
+              <Sliders className="w-3 h-3 text-fg-3" /> Leak Orifice Area
             </span>
-            <span className="font-mono text-cyan-300">{leakArea.toFixed(4)} m²</span>
+            <span className="font-mono text-fg">{leakArea.toFixed(4)} m²</span>
           </div>
           <input
             type="range"
@@ -108,7 +108,7 @@ export const LeakControlPanel: React.FC<LeakControlPanelProps> = ({
             value={leakArea}
             onChange={(e) => setLeakArea(parseFloat(e.target.value))}
             disabled={isLoading}
-            className="w-full accent-zinc-400 bg-zinc-800 rounded-lg h-1.5 cursor-pointer"
+            className="w-full accent-accent bg-ink-3 rounded-lg h-1.5 cursor-pointer"
           />
         </div>
       </div>
@@ -118,12 +118,12 @@ export const LeakControlPanel: React.FC<LeakControlPanelProps> = ({
         <button
           onClick={handleInject}
           disabled={isLoading}
-          className="flex-1 flex items-center justify-center gap-2 bg-white hover:bg-zinc-200 text-black border border-white font-medium py-2 px-4 rounded-md text-sm transition-all   disabled:opacity-50 active:scale-95 cursor-pointer"
+          className="flex-1 flex items-center justify-center gap-2 bg-fg hover:bg-fg/90 text-ink-0 font-medium py-2 px-4 rounded-md text-sm transition-colors disabled:opacity-50 active:scale-[0.98] cursor-pointer"
         >
           {isLoading ? (
-            <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            <div className="w-4 h-4 border-2 border-ink-0/30 border-t-ink-0 rounded-full animate-spin" />
           ) : (
-            <Play className="w-4 h-4 fill-white" />
+            <Play className="w-4 h-4 fill-current" />
           )}
           <span>Inject Leak at J{selectedJunction}</span>
         </button>
@@ -132,7 +132,7 @@ export const LeakControlPanel: React.FC<LeakControlPanelProps> = ({
           onClick={onReset}
           disabled={isLoading || !activeLeakNodeId}
           title="Reset to Baseline"
-          className="flex items-center justify-center gap-1.5 bg-[#09090b] hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-zinc-300 font-medium py-2 px-3.5 rounded-md text-sm transition-all disabled:opacity-30 active:scale-95 cursor-pointer"
+          className="flex items-center justify-center gap-1.5 bg-ink-1 hover:bg-ink-3 border border-line text-fg-2 hover:text-fg font-medium py-2 px-4 rounded-md text-sm transition-colors disabled:opacity-30 active:scale-[0.98] cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" />
           <span>Reset</span>

@@ -30,8 +30,8 @@ export const PressureChart: React.FC<PressureChartProps> = ({
 }) => {
   if (!selectedNode) {
     return (
-      <div className="w-full h-72 bg-[#000000]/80 rounded-lg border border-zinc-800 p-6 flex flex-col items-center justify-center text-zinc-500">
-        <Gauge className="w-10 h-10 mb-2 opacity-40 text-cyan-400" />
+      <div className="w-full h-72 bg-ink-2 rounded-xl border border-line p-6 flex flex-col items-center justify-center text-fg-3">
+        <Gauge className="w-10 h-10 mb-2 opacity-40 text-accent" />
         <p className="text-sm">Select a junction or node on the map to inspect pressure history</p>
       </div>
     );
@@ -56,30 +56,26 @@ export const PressureChart: React.FC<PressureChartProps> = ({
   const isTank = selectedNode.type === 'tank';
 
   return (
-    <div className="w-full bg-[#000000]/90 rounded-lg border border-zinc-800 p-5 flex flex-col ">
+    <div className="w-full bg-ink-2 rounded-xl border border-line p-5 flex flex-col ">
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <div className={`p-1.5 rounded-lg border ${
-            isTank 
-              ? 'bg-purple-500/10 text-purple-400 border-purple-500/20' 
-              : 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20'
-          }`}>
+          <div className="p-1.5 rounded-md border bg-ink-3 text-fg-2 border-line">
             <Gauge className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-zinc-100 flex items-center gap-2">
+            <h3 className="text-sm font-medium text-fg flex items-center gap-2">
               {isTank ? 'Storage Level:' : 'Pressure Profile:'}{' '}
-              <span className="text-cyan-400 font-mono">
+              <span className="text-fg-2 font-mono">
                 {isTank ? `Tank ${selectedNode.id}` : `Node ${selectedNode.id}`}
               </span>
               {leakNodeId === selectedNode.id && (
-                <span className="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30">
+                <span className="text-xs px-2 py-0.5 rounded-md bg-breach/10 text-breach border border-breach/30">
                   Leak Injected
                 </span>
               )}
             </h3>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-fg-2">
               {isTank 
                 ? '24-Hour Tank Storage Level (m) & Buffer Reserve Trajectory'
                 : '24-Hour Pressure Head (m) Hydraulic Response'}
@@ -91,13 +87,13 @@ export const PressureChart: React.FC<PressureChartProps> = ({
         {currentResults && (
           <div className="flex items-center gap-3">
             <div className="text-right">
-              <span className="text-xs text-zinc-400">At Hour {currentTimestep}:00</span>
-              <div className="text-sm font-mono font-bold text-zinc-200">
+              <span className="text-xs text-fg-2">At Hour {currentTimestep}:00</span>
+              <div className="text-xl font-mono font-medium text-fg">
                 {activeCurrent.toFixed(1)} m {isTank ? `(${((activeCurrent / 45.72) * 100).toFixed(0)}%)` : ''}
               </div>
             </div>
             {isDrop && !isTank && (
-              <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-mono font-semibold animate-pulse">
+              <div className="flex items-center gap-1 px-2 py-1 rounded-md bg-breach/10 border border-breach/30 text-breach text-xs font-mono font-medium">
                 <TrendingDown className="w-3.5 h-3.5" />
                 {deltaPressure.toFixed(1)} m
               </div>
@@ -110,27 +106,31 @@ export const PressureChart: React.FC<PressureChartProps> = ({
       <div className="w-full h-56">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-            
+            <defs>
+              <linearGradient id="pressureFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={leakNodeId ? '#e5484d' : '#4aa3ff'} stopOpacity={0.18} />
+                <stop offset="100%" stopColor={leakNodeId ? '#e5484d' : '#4aa3ff'} stopOpacity={0} />
+              </linearGradient>
+            </defs>
 
-            <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
-            <XAxis dataKey="hour" stroke="#52525b" fontSize={11} tickLine={false} />
-            <YAxis stroke="#52525b" fontSize={11} tickLine={false} domain={['auto', 'auto']} unit="m" />
+            <CartesianGrid stroke="rgba(237, 237, 237, 0.06)" vertical={false} />
+            <XAxis dataKey="hour" axisLine={false} tickLine={false} tick={{ fill: '#85858b', fontSize: 11, fontFamily: 'Geist Mono, monospace' }} />
+            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#85858b', fontSize: 11, fontFamily: 'Geist Mono, monospace' }} domain={['auto', 'auto']} unit="m" />
             <Tooltip
               contentStyle={{
-                backgroundColor: '#09090b',
-                borderColor: '#27272a',
-                borderRadius: '0.75rem',
+                backgroundColor: '#19191b',
+                borderColor: 'rgba(237, 237, 237, 0.14)',
+                borderRadius: '8px',
                 fontSize: '12px',
-                color: '#f4f4f5',
+                color: '#ededed',
               }}
             />
-            <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '6px' }} />
+            <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '8px', color: '#a1a1a6' }} />
 
             <ReferenceLine
               x={`${currentTimestep}:00`}
-              stroke="#3f3f46"
-              strokeDasharray="3 3"
-              label={{ value: 'Current', fill: '#71717a', fontSize: 10, position: 'insideTopLeft' }}
+              stroke="rgba(237, 237, 237, 0.2)"
+              label={{ value: 'Current', fill: '#85858b', fontSize: 11, position: 'insideTopLeft' }}
             />
 
             {/* Baseline Area */}
@@ -138,8 +138,9 @@ export const PressureChart: React.FC<PressureChartProps> = ({
               type="monotone"
               dataKey="baseline"
               name="Baseline Normal"
-              stroke="#71717a"
-              strokeWidth={2}
+              stroke="#85858b"
+              strokeWidth={1.5}
+              strokeDasharray="4 4"
               fillOpacity={1}
               fill="transparent"
             />
@@ -150,11 +151,10 @@ export const PressureChart: React.FC<PressureChartProps> = ({
                 type="monotone"
                 dataKey="simulated"
                 name={leakNodeId ? "With Leak" : "Live Simulation"}
-                stroke={leakNodeId ? "#ef4444" : "#ffffff"}
-                strokeWidth={2.5}
-                strokeDasharray={leakNodeId ? "4 2" : undefined}
+                stroke={leakNodeId ? "#e5484d" : "#4aa3ff"}
+                strokeWidth={2}
                 fillOpacity={1}
-                fill="transparent"
+                fill="url(#pressureFill)"
               />
             )}
           </AreaChart>

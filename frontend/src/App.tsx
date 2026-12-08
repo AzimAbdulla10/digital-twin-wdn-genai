@@ -29,7 +29,6 @@ import {
   Activity,
   TrendingUp,
   Bot,
-  Sparkles,
   Sigma,
   ScrollText,
 } from 'lucide-react';
@@ -240,17 +239,17 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#000000] text-zinc-100 flex flex-col font-sans selection:bg-cyan-500 selection:text-white">
+    <div className="min-h-screen bg-ink-1 text-fg flex flex-col font-sans selection:bg-accent/30 selection:text-fg">
       {/* Top Main Navigation Header Bar */}
-      <header className="sticky top-0 z-50 bg-[#000000]/90 backdrop-blur-xl border-b border-zinc-800/80 px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+      <header className="sticky top-0 z-50 bg-ink-0 border-b border-line px-6 py-3 flex flex-wrap items-center justify-between gap-4">
         {/* Brand */}
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-md bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center  shadow-cyan-500/20">
-            <Droplet className="w-5 h-5 text-white" />
+          <div className="w-8 h-8 flex items-center justify-center">
+            <Droplet className="w-5 h-5 text-accent" strokeWidth={1.75} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base font-bold text-zinc-100 tracking-tight m-0">
+              <h1 className="text-base font-medium text-fg m-0">
                 HydroTwin AI
               </h1>
             </div>
@@ -258,13 +257,13 @@ export const App: React.FC = () => {
         </div>
 
         {/* Top-Level Navigation Modules */}
-        <nav className="flex items-center gap-1.5 bg-[#09090b]/90 p-1 rounded-md border border-zinc-800 ">
+        <nav className="flex items-center gap-1 bg-ink-1 p-1 rounded-lg border border-line">
           <button
             onClick={() => setCurrentView('twin')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
               currentView === 'twin'
-                ? 'bg-white text-black border border-white shadow-sm'
-                : 'text-zinc-400 hover:text-zinc-200 border border-transparent'
+                ? 'bg-ink-3 text-fg border border-line-2'
+                : 'text-fg-2 hover:text-fg border border-transparent'
             }`}
           >
             <Activity className="w-4 h-4" />
@@ -273,10 +272,10 @@ export const App: React.FC = () => {
 
           <button
             onClick={() => setCurrentView('forecast')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
               currentView === 'forecast'
-                ? 'bg-white text-black border border-white shadow-sm'
-                : 'text-zinc-400 hover:text-zinc-200 border border-transparent'
+                ? 'bg-ink-3 text-fg border border-line-2'
+                : 'text-fg-2 hover:text-fg border border-transparent'
             }`}
           >
             <TrendingUp className="w-4 h-4" />
@@ -285,33 +284,32 @@ export const App: React.FC = () => {
 
           <button
             onClick={() => setCurrentView('genai')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
               currentView === 'genai'
-                ? 'bg-white text-black border border-white shadow-sm'
-                : 'text-zinc-400 hover:text-zinc-200 border border-transparent'
+                ? 'bg-ink-3 text-fg border border-line-2'
+                : 'text-fg-2 hover:text-fg border border-transparent'
             }`}
           >
-            <Bot className={`w-4 h-4 ${currentView === "genai" ? "text-black" : "text-zinc-400"}`} />
+            <Bot className="w-4 h-4" />
             <span>GenAI Operator Assistant</span>
-            <Sparkles className={`w-3 h-3 ${currentView === "genai" ? "text-black" : "text-zinc-500"}`} />
           </button>
         </nav>
 
         {/* Global Controls & Status */}
         <div className="flex items-center gap-3">
           {/* 24-Hour Timeline Scrubber */}
-          <div className="flex items-center gap-2.5 bg-[#09090b]/90 border border-zinc-800 px-3 py-1.5 rounded-md ">
-            <Clock className="w-4 h-4 text-zinc-400" />
-            <span className="text-xs text-zinc-300 font-medium">Timeline:</span>
+          <div className="flex items-center gap-2 bg-ink-1 border border-line px-3 py-1.5 rounded-md">
+            <Clock className="w-4 h-4 text-fg-3" />
+            <span className="text-xs text-fg-2 font-medium">Timeline:</span>
             <input
               type="range"
               min="0"
               max="24"
               value={currentTimestep}
               onChange={(e) => setCurrentTimestep(parseInt(e.target.value))}
-              className="w-24 accent-cyan-400 bg-zinc-800 rounded-lg h-1.5 cursor-pointer"
+              className="w-24 accent-accent bg-ink-3 rounded-lg h-1.5 cursor-pointer"
             />
-            <span className="text-xs font-mono font-bold text-cyan-300 w-11">
+            <span className="text-xs font-mono font-medium text-fg w-11">
               {currentTimestep.toString().padStart(2, '0')}:00
             </span>
           </div>
@@ -320,7 +318,7 @@ export const App: React.FC = () => {
           <button
             onClick={handleReset}
             disabled={isLoading}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#09090b] hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white text-xs font-medium transition-all active:scale-95 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-ink-1 hover:bg-ink-3 border border-line text-fg-2 hover:text-fg text-xs font-medium transition-colors active:scale-[0.98] cursor-pointer"
             title="Reset to baseline"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
@@ -330,21 +328,21 @@ export const App: React.FC = () => {
           {/* Timestamped Event Log Drawer Toggle */}
           <button
             onClick={() => setIsEventDrawerOpen(true)}
-            className={`relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium transition-all active:scale-95 cursor-pointer ${
+            className={`relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium transition-colors active:scale-[0.98] cursor-pointer ${
               leakNodeId
-                ? 'bg-red-950/40 border-red-800 text-red-300 hover:bg-red-900/60'
-                : 'bg-[#09090b] hover:bg-zinc-800 border-zinc-800 text-zinc-300 hover:text-white'
+                ? 'bg-breach/10 border-breach/40 text-breach hover:bg-breach/20'
+                : 'bg-ink-1 hover:bg-ink-3 border-line text-fg-2 hover:text-fg'
             }`}
             title="View Network Event Log with Timestamps"
           >
-            <ScrollText className="w-3.5 h-3.5 text-amber-400" />
+            <ScrollText className="w-3.5 h-3.5" />
             <span>Events</span>
             {events.length > 0 && (
               <span
-                className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
+                className={`px-1.5 rounded text-[11px] font-mono ${
                   leakNodeId
-                    ? 'bg-red-600 text-white animate-pulse'
-                    : 'bg-zinc-800 text-zinc-400 border border-zinc-700'
+                    ? 'bg-breach/20 text-breach'
+                    : 'text-fg-3'
                 }`}
               >
                 {events.length}
@@ -355,14 +353,14 @@ export const App: React.FC = () => {
           {/* Small Top-Right Formulations & Physics Info Button */}
           <button
             onClick={() => setCurrentView((prev) => (prev === 'formulations' ? 'twin' : 'formulations'))}
-            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium transition-all active:scale-95 cursor-pointer ${
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium transition-colors active:scale-[0.98] cursor-pointer ${
               currentView === 'formulations'
-                ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/50 shadow-sm shadow-cyan-500/20'
-                : 'bg-[#09090b] hover:bg-zinc-800 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                ? 'bg-ink-3 text-fg border-line-2'
+                : 'bg-ink-1 hover:bg-ink-3 border-line text-fg-2 hover:text-fg'
             }`}
             title="View Engineering & Mathematical Formulations"
           >
-            <Sigma className="w-3.5 h-3.5 text-cyan-400" />
+            <Sigma className="w-3.5 h-3.5" />
             <span>Formulas</span>
           </button>
         </div>
@@ -381,14 +379,14 @@ export const App: React.FC = () => {
       )}
 
       {/* Main Viewport Container */}
-      <main className="flex-1 p-6 max-w-[1700px] w-full mx-auto">
+      <main className="flex-1 p-6 max-w-[1600px] w-full mx-auto">
         {/* Error Banner */}
         {error && (
-          <div className="mb-6 p-4 rounded-md bg-red-950/50 border border-red-500/40 text-red-300 text-sm flex items-center justify-between">
+          <div className="mb-6 p-4 rounded-md bg-breach/10 border border-breach/40 text-breach text-sm flex items-center justify-between">
             <span>{error}</span>
             <button
               onClick={() => setError(null)}
-              className="text-xs underline hover:text-white cursor-pointer"
+              className="text-xs underline hover:text-fg cursor-pointer"
             >
               Dismiss
             </button>
