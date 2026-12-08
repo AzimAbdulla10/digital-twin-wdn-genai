@@ -68,10 +68,11 @@ def send_telegram_alert(
                 "detail": res_json.get("description", "Unknown Telegram error")
             }
     except Exception as e:
-        logger.error(f"[Telegram] Failed to dispatch message: {e}")
+        # The exception text can include the request URL, which contains the bot token
+        logger.error(f"[Telegram] Failed to dispatch message: {type(e).__name__}")
         return {
             "status": "error",
-            "error": str(e)
+            "error": "Could not reach the Telegram API."
         }
 
 def format_telegram_leak_alert(
