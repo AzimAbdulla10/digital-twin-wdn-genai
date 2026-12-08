@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, Dict, Any
+import logging
 import uvicorn
 
 import simulation
@@ -9,6 +10,8 @@ import ai
 import demand_forecast
 import genai
 import notifications
+
+logger = logging.getLogger("hydrotwin.api")
 
 app = FastAPI(title="Water Distribution Network Digital Twin API")
 
@@ -80,8 +83,9 @@ def get_network():
     try:
         topology = simulation.get_network_topology()
         return topology
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to load network: {str(e)}")
+    except Exception:
+        logger.exception("Failed to load network")
+        raise HTTPException(status_code=500, detail="Failed to load network.")
 
 @app.get("/simulate")
 def get_simulation(temp: Optional[float] = 24.0, is_weekend: Optional[int] = 0):
@@ -96,8 +100,9 @@ def get_simulation(temp: Optional[float] = 24.0, is_weekend: Optional[int] = 0):
         results['ai_detection'] = ai.predict_leak(p_hour12, p_hour12)
         
         return results
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Baseline simulation failed: {str(e)}")
+    except Exception:
+        logger.exception("Baseline simulation failed")
+        raise HTTPException(status_code=500, detail="Baseline simulation failed.")
 
 @app.post("/inject-leak")
 def inject_leak(request: LeakRequest):
@@ -160,8 +165,9 @@ def inject_leak(request: LeakRequest):
             pass
         
         return results
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Leak simulation failed: {str(e)}")
+    except Exception:
+        logger.exception("Leak simulation failed")
+        raise HTTPException(status_code=500, detail="Leak simulation failed.")
 
 @app.post("/detect-leak")
 def detect_leak(request: DetectLeakRequest):
@@ -171,8 +177,9 @@ def detect_leak(request: DetectLeakRequest):
     try:
         prediction = ai.predict_leak(request.current_pressures, request.baseline_pressures)
         return prediction
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Leak detection failed: {str(e)}")
+    except Exception:
+        logger.exception("Leak detection failed")
+        raise HTTPException(status_code=500, detail="Leak detection failed.")
 
 @app.get("/forecast-demand")
 def get_demand_forecast(temp: Optional[float] = 28.0, is_weekend: Optional[int] = 0):
@@ -185,8 +192,9 @@ def get_demand_forecast(temp: Optional[float] = 28.0, is_weekend: Optional[int] 
             is_weekend=is_weekend
         )
         return forecast
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Demand forecasting failed: {str(e)}")
+    except Exception:
+        logger.exception("Demand forecasting failed")
+        raise HTTPException(status_code=500, detail="Demand forecasting failed.")
 
 @app.post("/ask-ai")
 def ask_ai(request: AskAIRequest):
@@ -207,8 +215,9 @@ def ask_ai(request: AskAIRequest):
             disambiguation=request.disambiguation
         )
         return response
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"GenAI advisor failed: {str(e)}")
+    except Exception:
+        logger.exception("GenAI advisor failed")
+        raise HTTPException(status_code=500, detail="GenAI advisor failed.")
 
 @app.post("/send-telegram-alert")
 def send_telegram_alert(request: TelegramAlertRequest):
@@ -225,8 +234,9 @@ def send_telegram_alert(request: TelegramAlertRequest):
         )
         result = notifications.send_telegram_alert(message=msg)
         return result
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Telegram notification dispatch failed: {str(e)}")
+    except Exception:
+        logger.exception("Telegram notification dispatch failed")
+        raise HTTPException(status_code=500, detail="Telegram notification dispatch failed.")
 
 @app.get("/ai-incidents")
 def get_ai_incidents(limit: Optional[int] = 20):
@@ -236,8 +246,9 @@ def get_ai_incidents(limit: Optional[int] = 20):
     try:
         incidents = genai.get_recent_incidents(limit=limit)
         return {"status": "success", "count": len(incidents), "incidents": incidents}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to fetch incident logs: {str(e)}")
+    except Exception:
+        logger.exception("Failed to fetch incident logs")
+        raise HTTPException(status_code=500, detail="Failed to fetch incident logs.")
 
 class CreateEventRequest(BaseModel):
     event_type: str
@@ -257,8 +268,9 @@ def get_events(limit: Optional[int] = 50):
     try:
         events = genai.get_recent_events(limit=limit)
         return {"status": "success", "count": len(events), "events": events}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to fetch events: {str(e)}")
+    except Exception:
+        logger.exception("Failed to fetch events")
+        raise HTTPException(status_code=500, detail="Failed to fetch events.")
 
 @app.post("/events")
 def create_event(req: CreateEventRequest):
@@ -277,8 +289,9 @@ def create_event(req: CreateEventRequest):
             simulation_hour=req.simulation_hour or 12
         )
         return {"status": "success", "event": event}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to log event: {str(e)}")
+    except Exception:
+        logger.exception("Failed to log event")
+        raise HTTPException(status_code=500, detail="Failed to log event.")
 
 if __name__ == "__main__":
     uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=True)
