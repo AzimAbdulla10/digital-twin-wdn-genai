@@ -62,7 +62,9 @@ export const DemandForecastingView: React.FC<DemandForecastingViewProps> = ({
       temp: pt.temperature_c,
     })) || [];
 
-  const currentPt = forecastData?.forecast_24h[currentTimestep];
+  // The timeline runs 0-24 but the daily forecast has hours 0-23; 24:00 is the next day's 00:00
+  const forecastHour = currentTimestep % 24;
+  const currentPt = forecastData?.forecast_24h[forecastHour];
 
   return (
     <div className="flex flex-col gap-6">
@@ -183,7 +185,7 @@ export const DemandForecastingView: React.FC<DemandForecastingViewProps> = ({
                 <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '8px', color: '#a1a1a6' }} />
 
                 <ReferenceLine
-                  x={`${currentTimestep.toString().padStart(2, '0')}:00`}
+                  x={`${forecastHour.toString().padStart(2, '0')}:00`}
                   stroke="rgba(237, 237, 237, 0.24)"
                   label={{
                     value: `Timeline: ${currentTimestep}:00`,
