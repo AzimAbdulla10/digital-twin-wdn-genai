@@ -101,16 +101,16 @@ const FORMULAS: FormulaCard[] = [
     subtitle: 'Ensemble Decision Trees for Spatial Fault Localization',
     latex: 'P(\\text{Class} = c \\mid \\vec{x}) = \\frac{1}{B} \\sum_{b=1}^{B} I\\big( T_b(\\vec{x}) = c \\big), \\quad P_{\\text{leak}} = 1.0 - P(\\text{Normal} \\mid \\vec{x})',
     variables: [
-      { symbol: 'B', name: 'Number of Trees', unit: '150 trees', description: 'Ensemble forest size with bootstrap aggregation (bagging)' },
+      { symbol: 'B', name: 'Number of Trees', unit: '100 trees', description: 'Ensemble forest size with bootstrap aggregation (bagging)' },
       { symbol: 'T_b(x)', name: 'Individual Decision Tree', unit: 'estimator', description: 'Decision tree b trained on random feature subset (sqrt(18) = ~4 features)' },
       { symbol: 'I(·)', name: 'Indicator Function', unit: '{0, 1}', description: 'Evaluates to 1 if tree b votes for class c, else 0' },
       { symbol: 'P_leak', name: 'Overall Leak Certainty', unit: '0.0 - 1.0 (0-100%)', description: 'Probability that network is in an abnormal breach state' },
     ],
     explanation:
-      'Combines 150 de-correlated CART decision trees. Each tree votes on whether the network is "Normal" or leaking at one of the 9 junctions. The class with the highest ensemble consensus probability is chosen as the localized rupture node.',
+      'Combines 100 de-correlated CART decision trees. Each tree votes on whether the network is "Normal" or leaking at one of the 9 junctions. The class with the highest ensemble consensus probability is chosen as the localized rupture node.',
     engineeringSignificance:
       'Provides the confidence percentage shown on the AI Diagnostic Card and autonomous Telegram notification triggers (>50%).',
-    codeContext: 'backend/leak_detection/train_model.py • RandomForestClassifier(n_estimators=150)',
+    codeContext: 'backend/leak_detection/train_model.py • RandomForestClassifier(n_estimators=100)',
   },
   {
     id: 'chennai-forecasting',
