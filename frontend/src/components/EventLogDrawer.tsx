@@ -66,20 +66,20 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
       case 'CRITICAL':
       case 'HIGH':
         return (
-          <span className="px-2 py-0.5 text-xs font-semibold rounded bg-red-950/80 text-red-400 border border-red-800">
+          <span className="px-2 py-0.5 text-xs font-medium rounded bg-breach/10 text-breach border border-breach/30">
             CRITICAL
           </span>
         );
       case 'ELEVATED':
       case 'MEDIUM':
         return (
-          <span className="px-2 py-0.5 text-xs font-semibold rounded bg-amber-950/80 text-amber-300 border border-amber-800">
+          <span className="px-2 py-0.5 text-xs font-medium rounded bg-surge/10 text-surge border border-surge/30">
             ELEVATED
           </span>
         );
       default:
         return (
-          <span className="px-2 py-0.5 text-xs font-semibold rounded bg-emerald-950/80 text-emerald-400 border border-emerald-800">
+          <span className="px-2 py-0.5 text-xs font-medium rounded bg-ok/10 text-ok border border-ok/30">
             NOMINAL
           </span>
         );
@@ -105,30 +105,30 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-black/60 backdrop-blur-sm flex justify-end animate-fadeIn">
+    <div className="fixed inset-0 z-50 overflow-hidden bg-ink-0/70 flex justify-end animate-fadeIn">
       {/* Background click to dismiss */}
       <div className="flex-1" onClick={onClose} />
 
       {/* Drawer Container */}
-      <div className="w-full max-w-xl bg-slate-900 border-l border-slate-700/80 shadow-2xl h-full flex flex-col z-10 transition-transform duration-300">
+      <div className="w-full max-w-xl bg-ink-2 border-l border-line h-full flex flex-col z-10">
         {/* Drawer Header */}
-        <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
+        <div className="p-4 border-b border-line flex items-center justify-between bg-ink-2">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
+              <h2 className="text-lg font-medium text-fg flex items-center gap-2">
                 <span>Network Event Audit Log</span>
               </h2>
-              <span className="px-2 py-0.5 text-xs bg-slate-800 border border-slate-700 rounded-full text-slate-300 font-mono">
+              <span className="px-2 py-0.5 text-xs text-fg-3 font-mono">
                 {events.length} records
               </span>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-fg-2 mt-0.5">
               Chronological log of leak detections, node anomalies, and hydraulic actions
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition"
+            className="p-1.5 rounded-md text-fg-2 hover:text-fg hover:bg-ink-3 transition-colors"
             title="Close Drawer"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -138,7 +138,7 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
         </div>
 
         {/* Toolbar: Filters & Actions */}
-        <div className="p-3 border-b border-slate-800 bg-slate-950/40 flex flex-col gap-2">
+        <div className="p-4 border-b border-line bg-ink-1 flex flex-col gap-3">
           <div className="flex items-center justify-between gap-2">
             {/* Search Input */}
             <input
@@ -146,12 +146,12 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
               placeholder="Search by node, event type, or details..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="flex-1 bg-slate-900 border border-slate-700 rounded px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-cyan-500 placeholder-slate-500"
+              className="flex-1 bg-ink-2 border border-line rounded-md px-3 py-1.5 text-xs text-fg focus:outline-none focus:border-accent/40 placeholder:text-fg-3"
             />
             {/* Export JSON */}
             <button
               onClick={handleExportJSON}
-              className="px-2.5 py-1 text-xs font-medium rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 hover:text-slate-100 transition whitespace-nowrap"
+              className="px-2.5 py-1 text-xs font-medium rounded bg-ink-3 hover:bg-ink-4 text-fg-2 border border-line hover:text-fg transition-colors whitespace-nowrap"
               title="Export event logs to JSON file"
             >
               Export JSON
@@ -159,7 +159,7 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
             {onRefresh && (
               <button
                 onClick={onRefresh}
-                className="px-2.5 py-1 text-xs font-medium rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 hover:text-slate-100 transition"
+                className="px-2.5 py-1 text-xs font-medium rounded bg-ink-3 hover:bg-ink-4 text-fg-2 border border-line hover:text-fg transition-colors"
                 title="Refresh from server"
               >
                 Refresh
@@ -168,7 +168,7 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
             {onClearEvents && (
               <button
                 onClick={onClearEvents}
-                className="px-2.5 py-1 text-xs font-medium rounded bg-slate-900 hover:bg-red-950/60 text-slate-400 hover:text-red-400 border border-slate-800 hover:border-red-900 transition"
+                className="px-2.5 py-1 text-xs font-medium rounded bg-ink-2 hover:bg-breach/10 text-fg-2 hover:text-breach border border-line hover:border-breach/40 transition-colors"
                 title="Clear local view"
               >
                 Clear
@@ -178,15 +178,15 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
 
           {/* Severity Filter Tabs */}
           <div className="flex items-center gap-1.5 text-xs">
-            <span className="text-slate-400 mr-1 text-[11px]">Filter:</span>
+            <span className="text-fg-2 mr-1 text-[11px]">Filter:</span>
             {(['ALL', 'CRITICAL', 'ELEVATED', 'NORMAL'] as const).map((sev) => (
               <button
                 key={sev}
                 onClick={() => setFilterSeverity(sev)}
-                className={`px-2 py-0.5 rounded text-[11px] font-medium transition ${
+                className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
                   filterSeverity === sev
-                    ? 'bg-cyan-600 text-white font-semibold'
-                    : 'bg-slate-800 text-slate-400 hover:text-slate-200'
+                    ? 'bg-ink-4 text-fg border border-line-2'
+                    : 'bg-ink-3 text-fg-2 hover:text-fg border border-transparent'
                 }`}
               >
                 {sev}
@@ -198,12 +198,12 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
         {/* Event List */}
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
           {filteredEvents.length === 0 ? (
-            <div className="h-64 flex flex-col items-center justify-center text-center p-6 text-slate-500">
-              <svg className="w-10 h-10 mb-2 text-slate-600 stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="h-64 flex flex-col items-center justify-center text-center p-6 text-fg-3">
+              <svg className="w-10 h-10 mb-2 text-fg-3 stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              <p className="text-sm font-medium text-slate-400">No events matched</p>
-              <p className="text-xs text-slate-500 mt-1 max-w-xs">
+              <p className="text-sm font-medium text-fg-2">No events matched</p>
+              <p className="text-xs text-fg-3 mt-1 max-w-xs">
                 Inject a leak, change demand, or simulate weather to view live timestamped telemetry events.
               </p>
             </div>
@@ -213,20 +213,20 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
               return (
                 <div
                   key={ev.id}
-                  className={`p-3 rounded-lg border transition-all ${
+                  className={`p-3 rounded-lg border transition-colors ${
                     isActiveLeak
-                      ? 'bg-red-950/20 border-red-700/80 shadow-sm'
-                      : 'bg-slate-800/60 border-slate-700/60 hover:border-slate-600'
+                      ? 'bg-breach/10 border-breach/40 border-l-2 border-l-breach'
+                      : 'bg-ink-1 border-line hover:border-line-2'
                   }`}
                 >
                   {/* Top line: Timestamp + Severity Badge */}
                   <div className="flex items-center justify-between text-xs mb-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-slate-400 text-[11px]">
+                      <span className="font-mono text-fg-2 text-[11px]">
                         {formatTimestamp(ev.timestamp)}
                       </span>
                       {ev.simulation_hour !== undefined && ev.simulation_hour !== null && (
-                        <span className="px-1.5 py-0.2 bg-slate-800 text-slate-400 rounded text-[10px] font-mono">
+                        <span className="px-1.5 py-0.5 bg-ink-3 text-fg-2 rounded text-[11px] font-mono">
                           Sim H+{ev.simulation_hour}
                         </span>
                       )}
@@ -236,15 +236,15 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
 
                   {/* Main Event Headline */}
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="font-semibold text-sm text-slate-200">
+                    <span className="font-medium text-sm text-fg">
                       {ev.event_type.replace(/_/g, ' ')}
                     </span>
                     {ev.node_id && (
                       <span
-                        className={`px-2 py-0.5 text-xs font-mono font-bold rounded ${
+                        className={`px-2 py-0.5 text-xs font-mono font-medium rounded ${
                           isActiveLeak
-                            ? 'bg-red-900/80 text-red-200 border border-red-700 animate-pulse'
-                            : 'bg-cyan-950/80 text-cyan-300 border border-cyan-800'
+                            ? 'bg-breach/10 text-breach border border-breach/30'
+                            : 'bg-ink-3 text-fg-2 border border-line'
                         }`}
                       >
                         Node {ev.node_id}
@@ -256,25 +256,25 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
                   {(ev.pressure_drop || ev.leak_area || ev.confidence) && (
                     <div className="flex flex-wrap gap-2 my-2 text-[11px] font-mono">
                       {ev.pressure_drop !== undefined && ev.pressure_drop !== null && (
-                        <div className="bg-slate-900/80 px-2 py-0.5 rounded border border-slate-700 text-slate-300">
-                          <span className="text-slate-500 mr-1">ΔP:</span>
-                          <span className="text-amber-400 font-semibold">
+                        <div className="bg-ink-2 px-2 py-0.5 rounded border border-line text-fg-2">
+                          <span className="text-fg-3 mr-1">ΔP:</span>
+                          <span className="text-fg font-medium">
                             -{Math.abs(ev.pressure_drop).toFixed(2)} m
                           </span>
                         </div>
                       )}
                       {ev.leak_area !== undefined && ev.leak_area !== null && ev.leak_area > 0 && (
-                        <div className="bg-slate-900/80 px-2 py-0.5 rounded border border-slate-700 text-slate-300">
-                          <span className="text-slate-500 mr-1">Area:</span>
-                          <span className="text-cyan-400 font-semibold">
+                        <div className="bg-ink-2 px-2 py-0.5 rounded border border-line text-fg-2">
+                          <span className="text-fg-3 mr-1">Area:</span>
+                          <span className="text-fg font-medium">
                             {(ev.leak_area * 10000).toFixed(1)} cm²
                           </span>
                         </div>
                       )}
                       {ev.confidence !== undefined && ev.confidence !== null && (
-                        <div className="bg-slate-900/80 px-2 py-0.5 rounded border border-slate-700 text-slate-300">
-                          <span className="text-slate-500 mr-1">Confidence:</span>
-                          <span className="text-emerald-400 font-semibold">
+                        <div className="bg-ink-2 px-2 py-0.5 rounded border border-line text-fg-2">
+                          <span className="text-fg-3 mr-1">Confidence:</span>
+                          <span className="text-fg font-medium">
                             {formatConfidence(ev.confidence)}
                           </span>
                         </div>
@@ -283,7 +283,7 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
                   )}
 
                   {/* Event Details Text */}
-                  <p className="text-xs text-slate-300 leading-relaxed bg-slate-950/40 p-2 rounded border border-slate-800/60 font-sans">
+                  <p className="text-xs text-fg-2 leading-relaxed bg-ink-2 p-3 rounded-md border border-line font-sans">
                     {ev.details}
                   </p>
                 </div>
@@ -293,11 +293,11 @@ export const EventLogDrawer: React.FC<EventLogDrawerProps> = ({
         </div>
 
         {/* Drawer Footer */}
-        <div className="p-3 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between text-xs text-slate-400">
+        <div className="p-4 border-t border-line bg-ink-1 flex items-center justify-between text-xs text-fg-2">
           <span>Active incidents highlighted in red</span>
           <button
             onClick={onClose}
-            className="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition font-medium"
+            className="px-3 py-1.5 rounded-md bg-ink-3 hover:bg-ink-4 text-fg transition-colors font-medium"
           >
             Close
           </button>

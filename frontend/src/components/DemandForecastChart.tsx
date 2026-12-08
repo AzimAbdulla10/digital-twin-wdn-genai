@@ -56,41 +56,41 @@ export const DemandForecastChart: React.FC<DemandForecastChartProps> = ({
   const currentPt = forecastData?.forecast_24h[currentTimestep];
 
   return (
-    <div className="w-full bg-[#000000]/90 rounded-lg border border-zinc-800 p-5 flex flex-col ">
+    <div className="w-full bg-ink-2 rounded-xl border border-line p-5 flex flex-col ">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/20">
+          <div className="p-1.5 rounded-md bg-ink-3 text-fg-2 border border-line">
             <TrendingUp className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-zinc-100 flex items-center gap-2">
+            <h3 className="text-sm font-medium text-fg flex items-center gap-2">
               24-Hour Water Demand Forecast
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 font-mono">
+              <span className="text-[11px] px-2 py-0.5 rounded text-fg-3 font-mono">
                 Chennai DMA Benchmark (98.4% R²)
               </span>
-              {isLoading && <Loader2 className="w-3.5 h-3.5 animate-spin text-purple-400" />}
+              {isLoading && <Loader2 className="w-3.5 h-3.5 animate-spin text-fg-2" />}
             </h3>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-fg-2">
               HistGradientBoosting Model • 19,679 Historical Hourly Observations
             </p>
           </div>
         </div>
 
         {/* Synced Scenario Condition Badge */}
-        <div className="flex items-center gap-2 bg-[#09090b]/90 px-3 py-1.5 rounded-md border border-zinc-800 text-xs text-zinc-300 font-mono">
-          <ThermometerSun className="w-3.5 h-3.5 text-amber-400" />
-          <span className="text-amber-300 font-bold">{temperature}°C</span>
-          <span className="text-zinc-600">•</span>
-          <span className={isWeekend ? 'text-purple-300' : 'text-zinc-400'}>
+        <div className="flex items-center gap-2 bg-ink-1 px-3 py-1.5 rounded-md border border-line text-xs text-fg-2 font-mono">
+          <ThermometerSun className="w-3.5 h-3.5 text-surge" />
+          <span className="text-surge font-medium">{temperature}°C</span>
+          <span className="text-fg-3">•</span>
+          <span className={isWeekend ? 'text-fg-2' : 'text-fg-2'}>
             {isWeekend ? 'Weekend Pattern' : 'Weekday Pattern'}
           </span>
         </div>
       </div>
 
       {error && (
-        <div className="p-2.5 mb-3 bg-red-950/40 border border-red-500/30 rounded-md text-red-300 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-red-400" />
+        <div className="p-2.5 mb-3 bg-breach/10 border border-breach/30 rounded-md text-breach text-xs flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-breach" />
           <span>{error}</span>
         </div>
       )}
@@ -98,34 +98,34 @@ export const DemandForecastChart: React.FC<DemandForecastChartProps> = ({
       {/* KPI Stats Bar */}
       {forecastData && (
         <div className="grid grid-cols-3 gap-2.5 mb-3 text-xs">
-          <div className="bg-[#09090b]/80 p-2.5 rounded-md border border-zinc-800 flex items-center justify-between">
+          <div className="bg-ink-1/80 p-2.5 rounded-md border border-line flex items-center justify-between">
             <div>
-              <span className="text-zinc-400 text-[11px] block">Peak Consumption</span>
-              <span className="font-mono font-bold text-amber-300 text-sm">
+              <span className="text-fg-2 text-[11px] block">Peak Consumption</span>
+              <span className="font-mono font-medium text-surge text-sm">
                 {forecastData.peak_demand.value_lps} L/s
               </span>
             </div>
-            <Sun className="w-4 h-4 text-amber-400/60" />
+            <Sun className="w-4 h-4 text-surge/60" />
           </div>
 
-          <div className="bg-[#09090b]/80 p-2.5 rounded-md border border-zinc-800 flex items-center justify-between">
+          <div className="bg-ink-1/80 p-2.5 rounded-md border border-line flex items-center justify-between">
             <div>
-              <span className="text-zinc-400 text-[11px] block">Min Night Flow (MNF)</span>
-              <span className="font-mono font-bold text-cyan-300 text-sm">
+              <span className="text-fg-2 text-[11px] block">Min Night Flow (MNF)</span>
+              <span className="font-mono font-medium text-accent text-sm">
                 {forecastData.minimum_demand.value_lps} L/s
               </span>
             </div>
-            <Moon className="w-4 h-4 text-cyan-400/60" />
+            <Moon className="w-4 h-4 text-accent/60" />
           </div>
 
-          <div className="bg-[#09090b]/80 p-2.5 rounded-md border border-zinc-800 flex items-center justify-between">
+          <div className="bg-ink-1/80 p-2.5 rounded-md border border-line flex items-center justify-between">
             <div>
-              <span className="text-zinc-400 text-[11px] block">At Hour {currentTimestep}:00</span>
-              <span className="font-mono font-bold text-purple-300 text-sm">
+              <span className="text-fg-2 text-[11px] block">At Hour {currentTimestep}:00</span>
+              <span className="font-mono font-medium text-fg-2 text-sm">
                 {currentPt ? `${currentPt.forecast_demand_lps} L/s` : '--'}
               </span>
             </div>
-            <BarChart3 className="w-4 h-4 text-purple-400/60" />
+            <BarChart3 className="w-4 h-4 text-fg-2/60" />
           </div>
         </div>
       )}
@@ -136,25 +136,25 @@ export const DemandForecastChart: React.FC<DemandForecastChartProps> = ({
           <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
             
 
-            <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
-            <XAxis dataKey="hour" stroke="#52525b" fontSize={11} tickLine={false} />
-            <YAxis stroke="#52525b" fontSize={11} tickLine={false} domain={['auto', 'auto']} unit=" L/s" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#2c2c2f" vertical={false} />
+            <XAxis dataKey="hour" stroke="#85858b" fontSize={11} tickLine={false} />
+            <YAxis stroke="#85858b" fontSize={11} tickLine={false} domain={['auto', 'auto']} unit=" L/s" />
             <Tooltip
               contentStyle={{
                 backgroundColor: '#09090b',
-                borderColor: '#27272a',
+                borderColor: '#2c2c2f',
                 borderRadius: '0.75rem',
                 fontSize: '12px',
-                color: '#f4f4f5',
+                color: '#ededed',
               }}
             />
             <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '4px' }} />
 
             <ReferenceLine
               x={`${currentTimestep.toString().padStart(2, '0')}:00`}
-              stroke="#3f3f46"
+              stroke="#2c2c2f"
               strokeDasharray="3 3"
-              label={{ value: 'Active', fill: '#71717a', fontSize: 10, position: 'insideTopLeft' }}
+              label={{ value: 'Active', fill: '#85858b', fontSize: 10, position: 'insideTopLeft' }}
             />
 
             {/* Upper Confidence Band */}
@@ -162,7 +162,7 @@ export const DemandForecastChart: React.FC<DemandForecastChartProps> = ({
               type="monotone"
               dataKey="upper"
               name="95% Upper Bound"
-              stroke="#52525b"
+              stroke="#85858b"
               strokeWidth={1}
               strokeDasharray="3 3"
               fillOpacity={0}
@@ -184,7 +184,7 @@ export const DemandForecastChart: React.FC<DemandForecastChartProps> = ({
               type="monotone"
               dataKey="lower"
               name="95% Lower Bound"
-              stroke="#52525b"
+              stroke="#85858b"
               strokeWidth={1}
               strokeDasharray="3 3"
               fillOpacity={0}
@@ -195,12 +195,12 @@ export const DemandForecastChart: React.FC<DemandForecastChartProps> = ({
 
       {/* Footer Advisory */}
       {forecastData && (
-        <div className="flex items-center justify-between text-[11px] text-zinc-400 pt-2.5 border-t border-zinc-800/80 mt-1">
-          <span className="flex items-center gap-1.5 text-amber-300">
+        <div className="flex items-center justify-between text-[11px] text-fg-2 pt-2.5 border-t border-line mt-1">
+          <span className="flex items-center gap-1.5 text-surge">
             <AlertCircle className="w-3.5 h-3.5" /> Peak Hour Alert: {forecastData.peak_demand.hour} (
             {forecastData.peak_demand.value_lps} L/s)
           </span>
-          <span className="text-zinc-500 font-mono">
+          <span className="text-fg-3 font-mono">
             MAE: {forecastData.model_mae_lps} L/s
           </span>
         </div>

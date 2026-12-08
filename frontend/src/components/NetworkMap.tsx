@@ -66,36 +66,36 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full min-h-[480px] bg-[#000000] rounded-lg border border-zinc-800/80 p-4 flex flex-col shadow-2xl overflow-hidden backdrop-blur-sm">
+    <div className="relative w-full h-full min-h-[480px] bg-ink-2 rounded-xl border border-line p-4 flex flex-col overflow-hidden">
       {/* Header info badge */}
       <div className="flex items-center justify-between z-10 mb-2">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+          <div className="p-1.5 rounded-md bg-ink-3 text-fg-2 border border-line">
             <Waves className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-zinc-100 tracking-wide">Network Topology Visualizer</h3>
-            <p className="text-xs text-zinc-400">EPANET Net1 Digital Twin Model</p>
+            <h3 className="text-sm font-medium text-fg">Network Topology Visualizer</h3>
+            <p className="text-xs text-fg-2">EPANET Net1 Digital Twin Model</p>
           </div>
         </div>
 
         {/* Legend */}
-        <div className="flex items-center gap-4 text-xs text-zinc-400 bg-[#09090b]/90 px-3 py-1.5 rounded-full border border-zinc-800 ">
+        <div className="flex items-center gap-4 text-xs text-fg-2 bg-ink-1 px-3 py-1.5 rounded-lg border border-line">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shadow-sm shadow-emerald-500/50"></span>
+            <span className="w-2 h-2 rounded-sm bg-fg inline-block"></span>
             <span>Reservoir (Source)</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-indigo-400 inline-block shadow-sm shadow-indigo-500/50"></span>
+            <span className="w-2 h-2 rounded-sm bg-fg-3 inline-block"></span>
             <span>Tank</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block shadow-sm shadow-cyan-500/50"></span>
+            <span className="w-2 h-2 rounded-full bg-accent inline-block"></span>
             <span>Junction</span>
           </div>
           {leakNodeId && (
-            <div className="flex items-center gap-1.5 animate-pulse text-red-400 font-medium">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block  shadow-red-500"></span>
+            <div className="flex items-center gap-1.5 text-breach font-medium">
+              <span className="w-2 h-2 rounded-full bg-breach inline-block"></span>
               <span>Active Leak</span>
             </div>
           )}
@@ -107,22 +107,12 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-full select-none"
-          style={{ filter: 'drop-shadow(0 0 20px rgba(14, 165, 233, 0.05))' }}
         >
           <defs>
             {/* Grid Pattern */}
             <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255, 255, 255, 0.03)" strokeWidth="1" />
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(237, 237, 237, 0.035)" strokeWidth="1" />
             </pattern>
-            {/* Pipe Glow Filter */}
-            <filter id="glow-leak" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
-            <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
           </defs>
 
           {/* Background Grid */}
@@ -172,14 +162,14 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
                     y2={p2.cy}
                     stroke={
                       isSelected
-                        ? '#38bdf8'
+                        ? '#4aa3ff'
                         : hasLeakNear
-                        ? '#f87171'
+                        ? '#e5484d'
                         : link.type === 'pump'
-                        ? '#facc15'
-                        : '#334155'
+                        ? '#e0a340'
+                        : '#4a4a50'
                     }
-                    strokeWidth={isSelected ? '4' : link.type === 'pump' ? '3.5' : '2.5'}
+                    strokeWidth={isSelected ? '3' : link.type === 'pump' ? '3' : '2'}
                     strokeDasharray={link.type === 'pump' ? '6 4' : undefined}
                     className="transition-colors duration-200"
                   />
@@ -191,8 +181,9 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
                       y1={p1.cy}
                       x2={p2.cx}
                       y2={p2.cy}
-                      stroke={hasLeakNear ? '#ef4444' : '#0284c7'}
-                      strokeWidth={isSelected ? '3' : '2'}
+                      stroke={hasLeakNear ? '#e5484d' : '#4aa3ff'}
+                      strokeOpacity={hasLeakNear ? 0.9 : 0.55}
+                      strokeWidth={isSelected ? '2' : '1.5'}
                       strokeDasharray="4 12"
                       className="animate-[dash_1.5s_linear_infinite]"
                     />
@@ -206,18 +197,18 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
                       width="36"
                       height="20"
                       rx="4"
-                      fill="#0f172a"
-                      stroke={isSelected ? '#38bdf8' : '#1e293b'}
+                      fill="#19191b"
+                      stroke={isSelected ? '#4aa3ff' : '#2c2c2f'}
                       strokeWidth="1"
-                      className="group-hover:stroke-cyan-400 transition-colors"
+                      className="group-hover:stroke-[#4a4a50] transition-colors"
                     />
                     <text
                       y="3"
                       textAnchor="middle"
-                      fill={isSelected ? '#38bdf8' : '#94a3b8'}
-                      fontSize="9"
-                      fontWeight="600"
-                      fontFamily="monospace"
+                      fill={isSelected ? '#ededed' : '#85858b'}
+                      fontSize="10"
+                      fontWeight="500"
+                      fontFamily="Geist Mono, monospace"
                       className="pointer-events-none"
                     >
                       P{link.id}
@@ -248,18 +239,13 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
                   {/* Leak Radar Ping Animation */}
                   {isLeak && (
                     <>
+                      <circle r="26" fill="rgba(229, 72, 77, 0.12)" />
                       <circle
-                        r="24"
-                        fill="rgba(239, 68, 68, 0.15)"
-                        className="animate-ping origin-center"
-                      />
-                      <circle
-                        r="32"
+                        r="34"
                         fill="none"
-                        stroke="#ef4444"
-                        strokeWidth="1.5"
-                        opacity="0.4"
-                        className="animate-pulse"
+                        stroke="#e5484d"
+                        strokeWidth="1"
+                        opacity="0.35"
                       />
                     </>
                   )}
@@ -269,10 +255,9 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
                     <circle
                       r="20"
                       fill="none"
-                      stroke="#38bdf8"
-                      strokeWidth="2"
-                      strokeDasharray="3 3"
-                      className="animate-[spin_6s_linear_infinite] origin-center"
+                      stroke="#ededed"
+                      strokeOpacity="0.5"
+                      strokeWidth="1.5"
                     />
                   )}
 
@@ -285,10 +270,9 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
                       width="28"
                       height="28"
                       rx="6"
-                      fill="#064e3b"
-                      stroke="#34d399"
-                      strokeWidth="2.5"
-                      className="group-hover:brightness-125 transition-all "
+                      fill="#232325"
+                      stroke="#ededed"
+                      strokeWidth="1.5"
                     />
                   ) : node.type === 'tank' ? (
                     // Tank: Cylinder / Rounded Rect
@@ -298,20 +282,17 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
                       width="24"
                       height="32"
                       rx="5"
-                      fill="#312e81"
-                      stroke="#818cf8"
-                      strokeWidth="2.5"
-                      className="group-hover:brightness-125 transition-all "
+                      fill="#232325"
+                      stroke="#85858b"
+                      strokeWidth="1.5"
                     />
                   ) : (
                     // Junction: Circle
                     <circle
                       r={isLeak ? "13" : "10"}
-                      fill={isLeak ? "#7f1d1d" : "#082f49"}
-                      stroke={isLeak ? "#ef4444" : isSelected ? "#38bdf8" : "#0284c7"}
-                      strokeWidth={isLeak ? "3" : "2.5"}
-                      filter={isLeak ? "url(#glow-leak)" : undefined}
-                      className="group-hover:scale-110 transition-transform duration-150"
+                      fill={isLeak ? "#3a1c1e" : "#16283b"}
+                      stroke={isLeak ? "#e5484d" : isSelected ? "#ededed" : "#4aa3ff"}
+                      strokeWidth="1.5"
                     />
                   )}
 
@@ -320,9 +301,10 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
                     <text
                       y="4"
                       textAnchor="middle"
-                      fill="#34d399"
+                      fill="#ededed"
                       fontSize="10"
-                      fontWeight="bold"
+                      fontWeight="500"
+                      fontFamily="Geist Mono, monospace"
                     >
                       RES
                     </text>
@@ -331,9 +313,10 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
                     <text
                       y="4"
                       textAnchor="middle"
-                      fill="#818cf8"
+                      fill="#a1a1a6"
                       fontSize="10"
-                      fontWeight="bold"
+                      fontWeight="500"
+                      fontFamily="Geist Mono, monospace"
                     >
                       TK
                     </text>
@@ -342,10 +325,10 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
                     <text
                       y="3"
                       textAnchor="middle"
-                      fill={isLeak ? "#fca5a5" : "#e0f2fe"}
-                      fontSize="9"
-                      fontWeight="bold"
-                      fontFamily="monospace"
+                      fill={isLeak ? "#e5484d" : "#ededed"}
+                      fontSize="10"
+                      fontWeight="500"
+                      fontFamily="Geist Mono, monospace"
                     >
                       {node.id}
                     </text>
@@ -359,17 +342,17 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
                       width="44"
                       height="16"
                       rx="4"
-                      fill="#030712"
-                      fillOpacity="0.85"
-                      stroke={isLeak ? '#ef4444' : isSelected ? '#38bdf8' : '#1e293b'}
+                      fill="#0f0f10"
+                      fillOpacity="0.9"
+                      stroke={isLeak ? '#e5484d' : isSelected ? '#4aa3ff' : '#2c2c2f'}
                       strokeWidth="1"
                     />
                     <text
                       y="-1"
                       textAnchor="middle"
-                      fill={isLeak ? '#ef4444' : '#f8fafc'}
-                      fontSize="9"
-                      fontWeight="600"
+                      fill={isLeak ? '#e5484d' : '#ededed'}
+                      fontSize="10"
+                      fontWeight="500"
                     >
                       {node.type === 'junction' ? `J${node.id}` : node.type.toUpperCase()}
                     </text>
@@ -384,17 +367,17 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
                         width="52"
                         height="16"
                         rx="4"
-                        fill="#090d16"
-                        stroke={isLeak ? '#ef4444' : '#0ea5e9'}
-                        strokeWidth="0.8"
+                        fill="#19191b"
+                        stroke={isLeak ? '#e5484d' : '#2c2c2f'}
+                        strokeWidth="1"
                       />
                       <text
                         y="1"
                         textAnchor="middle"
-                        fill={isLeak ? '#f87171' : '#38bdf8'}
-                        fontSize="9"
-                        fontWeight="600"
-                        fontFamily="monospace"
+                        fill={isLeak ? '#e5484d' : '#a1a1a6'}
+                        fontSize="10"
+                        fontWeight="500"
+                        fontFamily="Geist Mono, monospace"
                       >
                         {currentPressure.toFixed(1)} m
                       </text>
@@ -408,9 +391,9 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
       </div>
 
       {/* Footer controls hint */}
-      <div className="flex items-center justify-between text-xs text-zinc-500 pt-2 border-t border-zinc-800/60 z-10">
-        <span className="flex items-center gap-1">
-          <Activity className="w-3.5 h-3.5 text-cyan-400" /> Click any node or pipe to inspect live hydraulic parameters
+      <div className="flex items-center justify-between text-xs text-fg-3 pt-2 border-t border-line z-10">
+        <span className="flex items-center gap-2">
+          <Activity className="w-3.5 h-3.5" /> Click any node or pipe to inspect live hydraulic parameters
         </span>
         <span>Time: Hour {currentTimestep}:00</span>
       </div>

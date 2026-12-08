@@ -131,40 +131,40 @@ export const HydraulicTwinView: React.FC<HydraulicTwinViewProps> = ({
         />
 
         {/* Telemetry Inspector */}
-        <div className="bg-[#000000]/90 rounded-lg border border-zinc-800 p-5 flex flex-col ">
+        <div className="bg-ink-2 rounded-xl border border-line p-5 flex flex-col">
           <div className="flex items-center gap-2 mb-3">
-            <div className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+            <div className="p-1.5 rounded-md bg-ink-3 text-fg-2 border border-line">
               <Layers className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-zinc-100">Telemetry Inspector</h3>
-              <p className="text-xs text-zinc-400">Live element hydraulics at {currentTimestep}:00</p>
+              <h3 className="text-sm font-medium text-fg">Telemetry Inspector</h3>
+              <p className="text-xs text-fg-2">Live element hydraulics at {currentTimestep}:00</p>
             </div>
           </div>
 
           {selectedNode ? (
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="bg-[#09090b]/90 p-3 rounded-md border border-zinc-800">
-                <span className="text-zinc-400 block mb-1">Selected Element</span>
-                <span className="font-mono font-bold text-zinc-200 text-sm">
+              <div className="bg-ink-1 p-3 rounded-md border border-line">
+                <span className="text-fg-2 block mb-1">Selected Element</span>
+                <span className="font-mono font-medium text-fg text-sm">
                   {selectedNode.type === 'junction'
                     ? `Junction J${selectedNode.id}`
                     : `${selectedNode.type.toUpperCase()} ${selectedNode.id}`}
                 </span>
               </div>
 
-              <div className="bg-[#09090b]/90 p-3 rounded-md border border-zinc-800">
-                <span className="text-zinc-400 block mb-1">Elevation</span>
-                <span className="font-mono font-bold text-cyan-300 text-sm">
+              <div className="bg-ink-1 p-3 rounded-md border border-line">
+                <span className="text-fg-2 block mb-1">Elevation</span>
+                <span className="font-mono font-medium text-fg text-sm">
                   {selectedNode.elevation.toFixed(1)} m
                 </span>
               </div>
 
-              <div className="bg-[#09090b]/90 p-3 rounded-md border border-zinc-800">
-                <span className="text-zinc-400 block mb-1">Live Pressure</span>
+              <div className="bg-ink-1 p-3 rounded-md border border-line">
+                <span className="text-fg-2 block mb-1">Live Pressure</span>
                 <span
-                  className={`font-mono font-bold text-sm ${
-                    leakNodeId === selectedNode.id ? 'text-red-400' : 'text-emerald-300'
+                  className={`font-mono font-medium text-sm ${
+                    leakNodeId === selectedNode.id ? 'text-breach' : 'text-fg'
                   }`}
                 >
                   {(
@@ -174,46 +174,46 @@ export const HydraulicTwinView: React.FC<HydraulicTwinViewProps> = ({
                 </span>
               </div>
 
-              <div className="bg-[#09090b]/90 p-3 rounded-md border border-zinc-800">
-                <span className="text-zinc-400 block mb-1">Base Demand</span>
-                <span className="font-mono font-bold text-zinc-200 text-sm">
+              <div className="bg-ink-1 p-3 rounded-md border border-line">
+                <span className="text-fg-2 block mb-1">Base Demand</span>
+                <span className="font-mono font-medium text-fg text-sm">
                   {selectedNode.demand.toFixed(1)} L/s
                 </span>
               </div>
             </div>
           ) : selectedLink ? (
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="bg-[#09090b]/90 p-3 rounded-md border border-zinc-800">
-                <span className="text-zinc-400 block mb-1">Link ID</span>
-                <span className="font-mono font-bold text-zinc-200 text-sm">
+              <div className="bg-ink-1 p-3 rounded-md border border-line">
+                <span className="text-fg-2 block mb-1">Link ID</span>
+                <span className="font-mono font-medium text-fg text-sm">
                   Pipe P{selectedLink.id} ({selectedLink.source} → {selectedLink.target})
                 </span>
               </div>
 
-              <div className="bg-[#09090b]/90 p-3 rounded-md border border-zinc-800">
-                <span className="text-zinc-400 block mb-1">Flow Rate</span>
-                <span className="font-mono font-bold text-cyan-300 text-sm">
+              <div className="bg-ink-1 p-3 rounded-md border border-line">
+                <span className="text-fg-2 block mb-1">Flow Rate</span>
+                <span className="font-mono font-medium text-fg text-sm">
                   {(currentResults?.flows[selectedLink.id]?.[currentTimestep] || 0).toFixed(2)}{' '}
                   L/s
                 </span>
               </div>
 
-              <div className="bg-[#09090b]/90 p-3 rounded-md border border-zinc-800">
-                <span className="text-zinc-400 block mb-1">Diameter</span>
-                <span className="font-mono font-bold text-zinc-200 text-sm">
+              <div className="bg-ink-1 p-3 rounded-md border border-line">
+                <span className="text-fg-2 block mb-1">Diameter</span>
+                <span className="font-mono font-medium text-fg text-sm">
                   {selectedLink.diameter.toFixed(0)} mm
                 </span>
               </div>
 
-              <div className="bg-[#09090b]/90 p-3 rounded-md border border-zinc-800">
-                <span className="text-zinc-400 block mb-1">Length</span>
-                <span className="font-mono font-bold text-zinc-200 text-sm">
+              <div className="bg-ink-1 p-3 rounded-md border border-line">
+                <span className="text-fg-2 block mb-1">Length</span>
+                <span className="font-mono font-medium text-fg text-sm">
                   {selectedLink.length.toFixed(0)} m
                 </span>
               </div>
             </div>
           ) : (
-            <p className="text-xs text-zinc-500 py-4 text-center">
+            <p className="text-xs text-fg-3 py-4 text-center">
               Click any node or pipe on the map to inspect properties.
             </p>
           )}
