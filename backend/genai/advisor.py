@@ -60,6 +60,11 @@ def _build_telemetry_prompt(
     
     tank_reserve = risk_assessment.get('tank_reserve', {}) if risk_assessment else {}
     min_press = risk_assessment.get('min_pressure', {}) if risk_assessment else {}
+    disambiguation_line = (
+        f"{disambiguation.get('title', 'Unknown')} ({disambiguation.get('status', 'UNKNOWN')}). "
+        f"{disambiguation.get('reason', '')}"
+        if disambiguation else "Not available"
+    )
 
     prompt = f"""### REAL-TIME CYBER-PHYSICAL TELEMETRY:
 - **Simulation Time:** Hour {time_str} ({day_type} Schedule)
@@ -73,6 +78,7 @@ def _build_telemetry_prompt(
 - **Tank 2 Reserve Level:** {tank_reserve.get('capacity_pct', 74.2)}% capacity (Min level {tank_reserve.get('min_level_m', 33.9)}m @ {tank_reserve.get('min_hour', '15:00')})
 - **Minimum Network Pressure:** {min_press.get('pressure_m', 74.5)}m at Junction J{min_press.get('node', '32')}
 - **Current Junction Pressures:** {pressure_lines}
+- **Leak vs Demand Surge Assessment:** {disambiguation_line}
 
 ### OPERATOR INQUIRY:
 "{user_prompt}"
