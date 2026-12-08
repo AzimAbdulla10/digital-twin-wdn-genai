@@ -17,6 +17,10 @@ interface AIOverviewCardProps {
   forecastData?: any;
 }
 
+// Summaries already generated this session, keyed by the inputs that shape them,
+// so switching views does not call /ask-ai again for the same network state
+const overviewCache = new Map<string, { text: string; model: string; time: string }>();
+
 export const AIOverviewCard: React.FC<AIOverviewCardProps> = ({
   viewContext,
   title,
@@ -34,6 +38,8 @@ export const AIOverviewCard: React.FC<AIOverviewCardProps> = ({
   const [modelUsed, setModelUsed] = useState<string>('Google Gemini');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [lastRefreshedTime, setLastRefreshedTime] = useState<string>('');
+
+  const cacheKey = JSON.stringify([viewContext, leakNodeId, temperature, isWeekend]);
 
   const generateOverview = async () => {
     setIsLoading(true);
@@ -98,6 +104,11 @@ Points to cover:
         const mm = now.getMinutes().toString().padStart(2, '0');
         const ss = now.getSeconds().toString().padStart(2, '0');
         setLastRefreshedTime(`${hh}:${mm}:${ss}`);
+        overviewCache.set(cacheKey, {
+          text: res.response_text,
+          model: res.model_used || modelUsed,
+          time: `${hh}:${mm}:${ss}`,
+        });
       }
     } catch (err) {
       console.error('Failed to generate AI overview:', err);
@@ -122,8 +133,13 @@ Points to cover:
 
   // Auto-generate on initial mount or when significant context changes
   useEffect(() => {
-    generateOverview();
-  }, [viewContext, leakNodeId, temperature, isWeekend]);
+    if (!overviewCache.has(cacheKey)) generateOverview();
+  }, [cacheKey]);
+
+  const cached = overviewCache.get(cacheKey);
+  const shownText = cached?.text ?? overviewText;
+  const shownModel = cached?.model ?? modelUsed;
+  const shownTime = cached?.time ?? lastRefreshedTime;
 
   const isCritical = Boolean(leakNodeId || aiAlert?.isLeakDetected);
   const cardTitle = title || (viewContext === 'hydraulic-twin' ? 'AI Plain-Language Summary' : 'AI Daily Water Summary');
@@ -151,7 +167,7 @@ Points to cover:
               </h3>
             </div>
             <p className="text-[11px] text-fg-2 font-mono">
-              {modelUsed} • Easy Overview
+              {shownModel} • Easy Overview
             </p>
           </div>
         </div>
@@ -187,9 +203,9 @@ Points to cover:
             <RefreshCw className="w-4 h-4 animate-spin text-fg-3" />
             <span className="text-xs">Analyzing network and simplifying summary...</span>
           </div>
-        ) : overviewText ? (
+        ) : shownText ? (
           <div className="prose prose-invert prose-xs max-w-none text-fg space-y-1.5 [&>ul]:space-y-1.5 [&>ul]:pl-3.5 [&>p]:leading-relaxed text-xs">
-            <ReactMarkdown>{overviewText}</ReactMarkdown>
+            <ReactMarkdown>{shownText}</ReactMarkdown>
           </div>
         ) : (
           <p className="text-fg-3 text-xs">Waiting for live network telemetry...</p>
@@ -199,7 +215,7 @@ Points to cover:
       {/* Card Footer */}
       <div className="mt-3 pt-3 border-t border-line flex items-center justify-between text-[11px] text-fg-3 font-mono">
         <span>Simplified for operators</span>
-        {lastRefreshedTime && <span>Updated {lastRefreshedTime}</span>}
+        {shownTime && <span>Updated {shownTime}</span>}
       </div>
     </div>
   );
