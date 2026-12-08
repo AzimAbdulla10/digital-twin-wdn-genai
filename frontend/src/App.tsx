@@ -99,10 +99,8 @@ export const App: React.FC = () => {
 
   // Update ML inference dynamically when currentTimestep or currentResults change
   useEffect(() => {
-    if (!leakNodeId || !currentResults || !baselineResults) {
-      setLiveMLPrediction(null);
-      return;
-    }
+    // With no active leak, keep the prediction that came back with the baseline simulation
+    if (!leakNodeId || !currentResults || !baselineResults) return;
 
     const junctions = ['10', '11', '12', '13', '21', '22', '23', '31', '32'];
     const currentP: Record<string, number> = {};
@@ -113,9 +111,16 @@ export const App: React.FC = () => {
       baselineP[j] = baselineResults.pressures[j]?.[currentTimestep] ?? 80.0;
     });
 
+    // Ignore responses that arrive after the inputs have changed again
+    let cancelled = false;
     detectLeak(currentP, baselineP)
-      .then((pred) => setLiveMLPrediction(pred))
+      .then((pred) => {
+        if (!cancelled) setLiveMLPrediction(pred);
+      })
       .catch((e) => console.warn('Real-time ML inference warning:', e));
+    return () => {
+      cancelled = true;
+    };
   }, [leakNodeId, currentTimestep, currentResults, baselineResults]);
 
   // Format AI Alert from Scikit-learn Prediction
