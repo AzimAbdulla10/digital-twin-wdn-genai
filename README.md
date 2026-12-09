@@ -2,6 +2,12 @@
 
 HydroTwin AI is an end-to-end cyber-physical digital twin and decision-support system for municipal water distribution networks (WDNs). It couples physical hydraulic modeling via EPANET and WNTR with machine learning for real-time anomaly detection, weather-correlated urban demand forecasting on empirical benchmark data, generative AI operational advisory, automated incident alerting, and persistent chronological event auditing.
 
+## Launch Video
+
+[![HydroTwin AI launch video: a simulated pipe burst localized at Junction J12](docs/video/hydrotwin-launch.jpg)](docs/video/hydrotwin-launch.mp4)
+
+A 22-second tour of the running app. A pipe burst is simulated at Junction J12, the Random Forest localizes it, the field crew receives the Telegram alert, and the demand forecast responds to temperature. Click the image to open the video.
+
 ---
 
 ## Architectural Overview

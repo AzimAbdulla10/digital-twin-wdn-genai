@@ -53,3 +53,6 @@ Thumbs.db
 
 # Local AI Context Files
 context.md
+
+# Launch video build files (/brag)
+brag-output/
