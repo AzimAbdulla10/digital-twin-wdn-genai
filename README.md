@@ -4,9 +4,9 @@ HydroTwin AI is an end-to-end cyber-physical digital twin and decision-support s
 
 ## Launch Video
 
-[![HydroTwin AI launch video: a simulated pipe burst localized at Junction J12](docs/video/hydrotwin-launch.jpg)](docs/video/hydrotwin-launch.mp4)
+https://github.com/user-attachments/assets/2d392472-7596-4ed7-b733-b156e57b8468
 
-A 22-second tour of the running app. A pipe burst is simulated at Junction J12, the Random Forest localizes it, the field crew receives the Telegram alert, and the demand forecast responds to temperature. Click the image to open the video.
+A 22-second tour of the running app. A pipe burst is simulated at Junction J12, the Random Forest localizes it, the field crew receives the Telegram alert, and the demand forecast responds to temperature. The video is also in the repo at [docs/video/hydrotwin-launch.mp4](docs/video/hydrotwin-launch.mp4).
 
 ---
 
